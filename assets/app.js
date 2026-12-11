@@ -11,7 +11,7 @@ const dateLocal=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",ye
 const dayOf=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(t));
 const labels={daily:"每日记录",monthly:"月度复盘"};
 const S={token:"",view:"overview",period:dateLocal(),tasks:[],logs:[],phases:[],profile:null,draft:null,dirty:false,busy:false,ready:false,error:"",notice:"",q:"",filter:"all",mobile:false,deletePending:false};
-const storeKey="viho.session",stateKey="viho.login.state";
+const storeKey="viho.session",stateKey="viho.login.state",expiredDraftKey="viho.expiredDraft";
 function clearAuth(){sessionStorage.removeItem(storeKey);S.token="";S.ready=false;S.tasks=[];S.logs=[];S.phases=[];S.profile=null;S.draft=null;S.dirty=false;}
 function acceptCallback(){const p=new URLSearchParams(location.hash.slice(1));if(!p.has("session"))return;
  const expected=sessionStorage.getItem(stateKey),token=p.get("session");sessionStorage.removeItem(stateKey);
@@ -27,10 +27,45 @@ function current(){return S.logs.find(l=>l.kind===S.view&&l.period===S.period)}
 function selectDraft(){S.draft=structuredClone(current()||empty(S.view,S.period));S.dirty=false;S.deletePending=false}
 function allowLeave(){return !S.busy&&(!S.dirty||confirm("当前日志尚未保存，确定离开吗？"))}
 function go(view,period){if(!allowLeave()||!nav.some(n=>n[0]===view))return;S.view=view;S.period=period||(view==="monthly"?dateLocal().slice(0,7):dateLocal());S.q="";S.filter="all";S.mobile=false;S.dirty=false;S.deletePending=false;if(labels[view])selectDraft();history.replaceState(null,"","#"+view);render();window.scrollTo(0,0);}
-function periodChange(value){if(!value||!allowLeave())return;S.period=value;selectDraft();render();}
+function periodChange(value){
+  if(!value||value===S.period||!allowLeave())return false;
+  S.period=value;
+  selectDraft();
+  render();
+  return true;
+}
 function shift(delta){let d;if(S.view==="monthly"){const [y,m]=S.period.split("-").map(Number);d=new Date(Date.UTC(y,m-1+delta,1));periodChange(d.toISOString().slice(0,7));}else{d=new Date(S.period+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+delta);periodChange(d.toISOString().slice(0,10));}}
-async function api(payload){const r=await fetch(API,{method:payload===undefined?"GET":"POST",headers:{"Authorization":"Bearer "+S.token,...(payload===undefined?{}:{"Content-Type":"application/json"})},...(payload===undefined?{}:{body:JSON.stringify(payload)}),cache:"no-store",credentials:"omit"});if(r.status===401){clearAuth();throw new Error("会话已过期，请重新登录。")}let data;try{data=await r.json()}catch{throw new Error("服务器暂时不可用，请稍后重试。")}if(!r.ok)throw new Error(data.error||"请求失败");return data;}
-async function load(){S.busy=true;S.error="";render();try{const data=await api();if(!Array.isArray(data.phases)||!Array.isArray(data.tasks)||!Array.isArray(data.logs)||!data.profile)throw new Error("返回的数据不完整");Object.assign(S,{phases:data.phases,tasks:data.tasks,logs:data.logs,profile:data.profile,ready:true});if(labels[S.view])selectDraft();}catch(e){S.error=e.message;}finally{S.busy=false;render();}}
+function expiredSessionError(){
+  const draft=S.dirty?S.draft:null;
+  if(draft){
+    try{
+      sessionStorage.setItem(expiredDraftKey,JSON.stringify(draft));
+    }catch{
+      sessionStorage.removeItem(storeKey);
+      return new Error("会话已过期，浏览器无法暂存草稿。请先复制草稿，再退出并重新登录。");
+    }
+  }
+  clearAuth();
+  return new Error(draft?"会话已过期，重新登录后可继续编辑草稿。":"会话已过期，请重新登录。");
+}
+function restoreExpiredDraft(){
+  const saved=sessionStorage.getItem(expiredDraftKey);
+  if(!saved)return false;
+  sessionStorage.removeItem(expiredDraftKey);
+  let draft;
+  try{draft=JSON.parse(saved);}catch{return false;}
+  if(!Object.hasOwn(labels,draft?.kind)||typeof draft.period!=="string"||!Array.isArray(draft.taskIds))return false;
+  S.view=draft.kind;
+  S.period=draft.period;
+  S.draft=draft;
+  S.dirty=true;
+  S.deletePending=false;
+  history.replaceState(null,"","#"+S.view);
+  flash("已恢复未保存的草稿");
+  return true;
+}
+async function api(payload){const r=await fetch(API,{method:payload===undefined?"GET":"POST",headers:{"Authorization":"Bearer "+S.token,...(payload===undefined?{}:{"Content-Type":"application/json"})},...(payload===undefined?{}:{body:JSON.stringify(payload)}),cache:"no-store",credentials:"omit"});if(r.status===401)throw expiredSessionError();let data;try{data=await r.json()}catch{throw new Error("服务器暂时不可用，请稍后重试。")}if(!r.ok)throw new Error(data.error||"请求失败");return data;}
+async function load(){S.busy=true;S.error="";render();try{const data=await api();if(!Array.isArray(data.phases)||!Array.isArray(data.tasks)||!Array.isArray(data.logs)||!data.profile)throw new Error("返回的数据不完整");Object.assign(S,{phases:data.phases,tasks:data.tasks,logs:data.logs,profile:data.profile,ready:true});if(!restoreExpiredDraft()&&labels[S.view])selectDraft();}catch(e){S.error=e.message;}finally{S.busy=false;render();}}
 function flash(s){S.notice=s;setTimeout(()=>{if(S.notice===s){S.notice="";const t=$(".toast");if(t)t.remove()}},3500)}
 async function mutate(payload,apply){if(S.busy||!S.ready)return;S.busy=true;S.error="";render();try{const data=await api(payload);apply(data);flash("已同步到云端");}catch(e){S.error=e.message;}finally{S.busy=false;render();}}
 const percent=()=>Math.round(S.tasks.filter(t=>allTasks().some(x=>x.id===t.taskId)).length/Math.max(1,allTasks().length)*100);
@@ -51,8 +86,8 @@ function render(){if(!S.token){app.innerHTML=loginView();return;}if(!S.ready){ap
 app.innerHTML='<div class="shell"><aside class="sidebar '+(S.mobile?"mobile-open":"")+'"><div class="brand"><div class="mark">V<span>.</span></div><div><strong>VIHO</strong><small>PERSONAL WORKSPACE</small></div>'+button("×","mobile","","mobile-close icon-btn")+'</div><div class="nav-label">WORKSPACE</div><nav>'+nav.map(n=>'<button type="button" class="nav '+(S.view===n[0]?"active":"")+'" data-action="nav" data-value="'+n[0]+'"><span class="nav-symbol" aria-hidden="true">'+n[3]+'</span><span>'+n[1]+'<small>'+n[2]+'</small></span>'+(S.view===n[0]?"<i></i>":"")+'</button>').join("")+'</nav><div class="side-bottom"><div class="side-note"><span class="dot"></span> 长期目标 <p class="profile-goal">'+esc(S.profile.goal)+'</p></div>'+button("导出全部记录","export")+button("退出会话","logout")+'<small>PRIVATE WORKSPACE · CST</small></div></aside>'+(S.mobile?'<div class="scrim" data-action="mobile"></div>':"")+'<div class="main"><header class="topbar"><div class="breadcrumb">'+button("☰","mobile","","mobile-menu icon-btn")+'<span>个人网站</span><span class="slash">/</span><strong>'+nav.find(n=>n[0]===S.view)[1]+'</strong></div><div class="top-right"><span class="date">'+dateLocal()+'</span><span class="avatar">VH</span></div></header><main class="content" id="main">'+(S.error?'<div class="alert" role="alert">'+esc(S.error)+button("重新读取","load")+'</div>':"")+(S.view==="overview"?overview():S.view==="roadmap"?roadmapView():journal())+'<footer>VIHO · PERSONAL DEVELOPMENT <span>Private workspace</span></footer></main></div>'+(S.notice?'<div class="toast" role="status">✓ '+esc(S.notice)+'</div>':"")+'</div>'}
 function dirty(){S.dirty=true;const x=$("#draft-status");if(x){x.textContent="未保存";x.className="state current"}}
 app.addEventListener("input",e=>{const el=e.target;if(el.id==="query"){S.q=el.value;$("#archive-list").innerHTML=archiveItems();}else if(el.name&&S.draft&&["title","content","blockers","next"].includes(el.name)){S.draft[el.name]=el.value;dirty()}});
-app.addEventListener("change",e=>{const el=e.target;if(el.dataset.task){const id=el.dataset.task;mutate({action:"toggle",taskId:id,done:el.checked},d=>{S.tasks=S.tasks.filter(t=>t.taskId!==id);if(d.completion)S.tasks.push(d.completion)});}else if(el.dataset.link&&S.draft){const id=el.dataset.link;S.draft.taskIds=el.checked?[...new Set([...S.draft.taskIds,id])]:S.draft.taskIds.filter(x=>x!==id);dirty();const parent=el.closest("details");if(parent){const n=parent.querySelectorAll("input:checked").length,parentTotal=parent.querySelectorAll("input").length;parent.querySelector("summary span").textContent=n+"/"+parentTotal;}}else if(el.id==="period"){periodChange(el.value);}else if(el.id==="filter"){S.filter=el.value;$("#archive-list").innerHTML=archiveItems();}});
+app.addEventListener("change",e=>{const el=e.target;if(el.dataset.task){const id=el.dataset.task;mutate({action:"toggle",taskId:id,done:el.checked},d=>{S.tasks=S.tasks.filter(t=>t.taskId!==id);if(d.completion)S.tasks.push(d.completion)});}else if(el.dataset.link&&S.draft){const id=el.dataset.link;S.draft.taskIds=el.checked?[...new Set([...S.draft.taskIds,id])]:S.draft.taskIds.filter(x=>x!==id);dirty();const parent=el.closest("details");if(parent){const n=parent.querySelectorAll("input:checked").length,parentTotal=parent.querySelectorAll("input").length;parent.querySelector("summary span").textContent=n+"/"+parentTotal;}}else if(el.id==="period"){if(!periodChange(el.value))el.value=S.period;}else if(el.id==="filter"){S.filter=el.value;$("#archive-list").innerHTML=archiveItems();}});
 app.addEventListener("submit",e=>{e.preventDefault();if(e.target.id!=="journal-form"||!S.draft)return;if(!S.draft.title.trim()||![S.draft.content,S.draft.blockers,S.draft.next].some(v=>v.trim())){S.error="请填写标题和至少一项日志内容。";render();return;}mutate({...S.draft,action:"save",kind:S.view,period:S.period},r=>{S.logs=S.logs.filter(l=>!(l.kind===S.view&&l.period===S.period));S.logs.push(r.entry);selectDraft();});});
-app.addEventListener("click",e=>{const el=e.target.closest("[data-action]");if(!el)return;const a=el.dataset.action,v=el.dataset.value;switch(a){case"login":login();break;case"load":if(allowLeave())load();break;case"logout":if(allowLeave()){clearAuth();S.error="";S.notice="";render();history.replaceState(null,"",location.pathname);}break;case"nav":go(v);break;case"entry":{const [k,p]=v.split(":");go(k,p);break}case"period":periodChange(v);break;case"shift":shift(Number(v));break;case"today":periodChange(S.view==="monthly"?dateLocal().slice(0,7):dateLocal());break;case"mobile":S.mobile=!S.mobile;render();break;case"tasklogs":go("daily");S.filter=v;render();break;case"delete":S.deletePending=true;render();break;case"canceldelete":S.deletePending=false;render();break;case"confirmdelete":mutate({action:"delete",kind:S.view,period:S.period},()=>{S.logs=S.logs.filter(l=>!(l.kind===S.view&&l.period===S.period));selectDraft();});break;case"export":{const url=URL.createObjectURL(new Blob([JSON.stringify({exportedAt:new Date().toISOString(),tasks:S.tasks,logs:S.logs},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="viho-career-"+dateLocal()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}}});
+app.addEventListener("click",e=>{const el=e.target.closest("[data-action]");if(!el)return;const a=el.dataset.action,v=el.dataset.value;switch(a){case"login":login();break;case"load":if(allowLeave())load();break;case"logout":if(allowLeave()){sessionStorage.removeItem(expiredDraftKey);clearAuth();S.error="";S.notice="";render();history.replaceState(null,"",location.pathname);}break;case"nav":go(v);break;case"entry":{const [k,p]=v.split(":");go(k,p);break}case"period":periodChange(v);break;case"shift":shift(Number(v));break;case"today":periodChange(S.view==="monthly"?dateLocal().slice(0,7):dateLocal());break;case"mobile":S.mobile=!S.mobile;render();break;case"tasklogs":go("daily");S.filter=v;render();break;case"delete":S.deletePending=true;render();break;case"canceldelete":S.deletePending=false;render();break;case"confirmdelete":mutate({action:"delete",kind:S.view,period:S.period},()=>{S.logs=S.logs.filter(l=>!(l.kind===S.view&&l.period===S.period));selectDraft();});break;case"export":{const url=URL.createObjectURL(new Blob([JSON.stringify({exportedAt:new Date().toISOString(),tasks:S.tasks,logs:S.logs},null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="viho-career-"+dateLocal()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}}});
 window.addEventListener("beforeunload",e=>{if(S.dirty){e.preventDefault();e.returnValue=""}});
 acceptCallback();S.token=sessionStorage.getItem(storeKey)||"";const initial=location.hash.slice(1);if(nav.some(n=>n[0]===initial)){S.view=initial;S.period=initial==="monthly"?dateLocal().slice(0,7):dateLocal();}render();if(S.token)load();
