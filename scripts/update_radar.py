@@ -1,0 +1,162 @@
+"""Build the public industry feed from an explicit list of sources."""
+
+import argparse
+import json
+import os
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+import re
+import urllib.error
+import urllib.parse
+import urllib.request
+
+
+def get_json(url, token=None):
+    headers = {"User-Agent": "viho-industry-radar", "Accept": "application/json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as response:
+        return json.load(response)
+
+
+def source_key(source):
+    if source["type"] == "github":
+        repo = source["repo"]
+        mode = source.get("mode", "releases")
+        if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo, re.ASCII) or mode not in {"releases", "commits"}:
+            raise ValueError("Invalid GitHub source")
+        return f"github:{repo}:{mode}"
+    if source["type"] == "x" and re.fullmatch(r"[a-zA-Z0-9_]{1,15}", source["handle"]):
+        return "x:" + source["handle"].lower()
+    raise ValueError("Invalid source")
+
+
+def github_items(source, entity_id):
+    repo = source["repo"]
+    mode = source.get("mode", "releases")
+    records = get_json(f"https://api.github.com/repos/{repo}/{mode}?per_page=12", os.getenv("GH_TOKEN"))
+    if not isinstance(records, list):
+        raise ValueError("Unexpected GitHub response")
+    for item in records:
+        if mode == "commits":
+            commit = item["commit"]
+            title = commit["message"].partition("\n")[0]
+            published = commit["committer"]["date"]
+        else:
+            if item["draft"] or not item["published_at"]:
+                continue
+            title = item["name"] or item["tag_name"]
+            published = item["published_at"]
+        yield {
+            "entityId": entity_id,
+            "source": source_key(source),
+            "type": "github",
+            "title": " ".join(title.split())[:220] or repo,
+            "url": item["html_url"],
+            "publishedAt": published,
+        }
+
+
+def x_items(accounts, token):
+    handles = " OR ".join(f"from:{handle}" for handle in accounts)
+    query = urllib.parse.urlencode({
+        "query": f"({handles}) -is:retweet -is:reply",
+        "max_results": 30,
+        "expansions": "author_id",
+        "tweet.fields": "created_at",
+    })
+    result = get_json(f"https://api.x.com/2/tweets/search/recent?{query}", token)
+    if "errors" in result or ("data" not in result and result.get("meta", {}).get("result_count") != 0):
+        raise ValueError("Unexpected X response")
+    authors = {user["id"]: user["username"].lower() for user in result.get("includes", {}).get("users", [])}
+    for post in result.get("data", []):
+        handle = authors[post["author_id"]]
+        if handle in accounts and re.fullmatch(r"[0-9]+", post["id"]):
+            yield {
+                "entityId": accounts[handle],
+                "source": "x:" + handle,
+                "type": "x",
+                "title": f"@{handle} 的 X 动态",
+                "url": "https://x.com/i/web/status/" + post["id"],
+                "publishedAt": post["created_at"],
+            }
+
+
+def collect(entities, previous, now):
+    sources = {
+        source_key(source): (entity["id"], source)
+        for entity in entities for source in entity["sources"]
+    }
+    if len(sources) != sum(len(entity["sources"]) for entity in entities):
+        raise ValueError("Duplicate source")
+    status = dict.fromkeys(sources, "ok")
+    checked_at = now.isoformat(timespec="seconds")
+    items = []
+
+    def read(keys, fetch):
+        try:
+            return list(fetch())
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            reason = f"HTTP {error.code}" if isinstance(error, urllib.error.HTTPError) else type(error).__name__
+            print(f"{', '.join(keys)}: {reason}", flush=True)
+            status.update(dict.fromkeys(keys, "error"))
+            return []
+
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        github_jobs = [
+            executor.submit(read, [key], lambda e=entity_id, s=source: github_items(s, e))
+            for key, (entity_id, source) in sources.items() if source["type"] == "github"
+        ]
+        handles = {key[2:]: entity_id for key, (entity_id, _) in sources.items() if key.startswith("x:")}
+        x_keys = [f"x:{handle}" for handle in handles]
+        x_token = os.getenv("X_BEARER_TOKEN")
+        if handles and x_token:
+            items.extend(read(x_keys, lambda: x_items(handles, x_token)))
+        elif handles:
+            status.update(dict.fromkeys(x_keys, "unconfigured"))
+        for job in github_jobs:
+            items.extend(job.result())
+
+    retained = {}
+    for item in [*previous.get("items", []), *items]:
+        source = item["source"]
+        if source not in sources or status[source] == "unconfigured":
+            continue
+        published = datetime.fromisoformat(item["publishedAt"])
+        retention_days = 7 if item["type"] == "x" else 90
+        if now - timedelta(days=retention_days) <= published <= now:
+            retained[item["url"]] = {**item, "entityId": sources[source][0]}
+
+    last_success = previous.get("lastSuccess", {})
+    return {
+        "version": 1,
+        "checkedAt": checked_at,
+        "sources": status,
+        "lastSuccess": {
+            key: checked_at if result == "ok" else last_success[key]
+            for key, result in status.items()
+            if result == "ok" or (result == "error" and key in last_success)
+        },
+        "entities": entities,
+        "items": sorted(retained.values(), key=lambda item: datetime.fromisoformat(item["publishedAt"]), reverse=True),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--previous", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    catalog = Path(__file__).resolve().parents[1] / "radar" / "sources.json"
+    entities = json.loads(catalog.read_text(encoding="utf-8"))["entities"]
+    if len({entity["id"] for entity in entities}) != len(entities):
+        raise ValueError("Duplicate entity ID")
+    previous = json.loads(args.previous.read_text(encoding="utf-8")) if args.previous else {}
+    result = collect(entities, previous, datetime.now(timezone.utc))
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"{len(result['items'])} items; {sum(state == 'error' for state in result['sources'].values())} failed sources")
+
+
+if __name__ == "__main__":
+    main()
