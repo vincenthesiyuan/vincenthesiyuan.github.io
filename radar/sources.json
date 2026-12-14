@@ -1,0 +1,16 @@
+{
+  "entities": [
+    {"id":"nvidia","name":"NVIDIA","kind":"company","topics":["simulation","robotics","industrial-ai"],"website":"https://developer.nvidia.com/isaac","focus":"Isaac、Newton、合成数据与工业数字孪生","sources":[{"type":"github","repo":"isaac-sim/IsaacLab"},{"type":"github","repo":"isaac-sim/IsaacSim"}]},
+    {"id":"deepmind","name":"Google DeepMind","kind":"company","topics":["simulation","robotics"],"website":"https://deepmind.google/","focus":"MuJoCo 与机器人学习","sources":[{"type":"github","repo":"google-deepmind/mujoco"},{"type":"github","repo":"google-deepmind/mujoco_warp"}]},
+    {"id":"hugging-face","name":"Hugging Face","kind":"company","topics":["robotics","grasping"],"website":"https://huggingface.co/lerobot","focus":"LeRobot、机器人数据集与操作策略","sources":[{"type":"github","repo":"huggingface/lerobot"}]},
+    {"id":"rerun","name":"Rerun","kind":"company","topics":["vision","robotics"],"website":"https://rerun.io/","focus":"点云、时序传感器数据与机器人可视化","sources":[{"type":"github","repo":"rerun-io/rerun"}]},
+    {"id":"physical-intelligence","name":"Physical Intelligence","kind":"company","topics":["robotics","grasping"],"website":"https://www.pi.website/","focus":"通用机器人策略与 VLA 模型","sources":[{"type":"github","repo":"Physical-Intelligence/openpi","mode":"commits"}]},
+    {"id":"siemens","name":"Siemens","kind":"company","topics":["industrial-ai","vision"],"website":"https://developer.siemens.com/industrial-edge/overview.html","focus":"工业 AI、机器视觉与边缘应用工具链","sources":[{"type":"github","repo":"industrial-edge/industrial-ai-vision-blueprint","mode":"commits"}]},
+    {"id":"open3d","name":"Open3D","kind":"organization","topics":["vision"],"website":"https://www.open3d.org/","focus":"3D 数据处理、配准与重建","sources":[{"type":"github","repo":"isl-org/Open3D"}]},
+    {"id":"universal-robots","name":"Universal Robots","kind":"company","topics":["robotics","grasping","industrial-ai"],"website":"https://www.universal-robots.com/","focus":"协作机械臂、ROS 2 驱动与工业集成","sources":[{"type":"github","repo":"UniversalRobots/Universal_Robots_ROS2_Driver"}]},
+    {"id":"chelsea-finn","name":"Chelsea Finn","kind":"researcher","topics":["robotics","grasping"],"website":"https://ai.stanford.edu/~cbfinn/","focus":"机器人学习、泛化与操作","sources":[{"type":"x","handle":"chelseabfinn"}]},
+    {"id":"sergey-levine","name":"Sergey Levine","kind":"researcher","topics":["robotics","grasping"],"website":"https://people.eecs.berkeley.edu/~svlevine/","focus":"强化学习与机器人操作策略","sources":[{"type":"x","handle":"svlevine"}]},
+    {"id":"ken-goldberg","name":"Ken Goldberg","kind":"researcher","topics":["grasping","industrial-ai"],"website":"https://goldberg.berkeley.edu/","focus":"抓取、自动化与机器人部署","sources":[{"type":"x","handle":"Ken_Goldberg"}]},
+    {"id":"fei-fei-li","name":"Fei-Fei Li","kind":"researcher","topics":["vision","robotics"],"website":"https://profiles.stanford.edu/fei-fei-li","focus":"空间智能与计算机视觉","sources":[{"type":"x","handle":"drfeifei"}]}
+  ]
+}

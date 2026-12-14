@@ -1,0 +1,52 @@
+name: Industry radar
+
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/industry-radar.yml'
+      - 'radar/sources.json'
+      - 'scripts/update_radar.py'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: industry-radar-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect and publish the public feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        shell: bash
+        run: |
+          ref=refs/heads/radar-data
+          parent=()
+          previous=()
+          if git ls-remote --exit-code origin "$ref"; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            git show FETCH_HEAD:radar-feed.json > "$RUNNER_TEMP/radar-previous.json"
+            previous=(--previous "$RUNNER_TEMP/radar-previous.json")
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          else
+            status=$?
+            if [[ "$status" != 2 ]]; then exit "$status"; fi
+          fi
+
+          python3 scripts/update_radar.py "${previous[@]}" --output radar-feed.json
+          blob=$(git hash-object -w radar-feed.json)
+          tree=$(printf '100644 blob %s\tradar-feed.json\n' "$blob" | git mktree)
+          commit=$(git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit-tree "$tree" "${parent[@]}" -m 'Update industry radar')
+          git push origin "$commit:$ref"

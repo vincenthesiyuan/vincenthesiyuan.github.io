@@ -1,0 +1,112 @@
+.radar [hidden] { display: none !important; }
+.radar .page-heading { padding-bottom: 20px; }
+.radar-controls, .radar-tabs, .radar-card-footer, .radar-row-actions, .radar-index-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.radar-controls, .radar-card-footer, .radar-index-tools { justify-content: space-between; }
+.radar-tabs { gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.radar-tabs button {
+  padding: 9px 12px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.radar-tabs button[aria-pressed="true"] { color: #155744; background: #e2f1ea; }
+.radar-filters {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.5fr) repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  margin: 18px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.radar-filters label { color: var(--muted); font-size: 13px; font-weight: 600; }
+.radar-filters :is(input:not([type=checkbox]), select) { margin-top: 5px; font-size: 14px; }
+.radar-check { display: flex; gap: 6px; align-items: center; min-height: 42px; }
+.radar-message { color: var(--green); margin: 0 0 12px; }
+.radar-message:empty, .radar-form-message:empty { margin: 0; }
+.radar-results > .muted { margin-bottom: 12px; }
+.radar-health { margin-bottom: 12px; color: #864b33; font-size: 13px; overflow-wrap: anywhere; }
+.radar-health summary { cursor: pointer; }
+.radar-day { margin: 22px 0 8px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.radar-card {
+  min-width: 0;
+  padding: 16px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.radar-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.radar-card h3 { margin: 5px 0 9px; font-size: 17px; line-height: 1.45; }
+.radar-card a, .radar-table a { color: #176451; text-decoration: underline; text-underline-offset: 3px; }
+.radar-card p { margin-bottom: 8px; color: var(--muted); font-size: 14px; }
+.radar-source-links a { display: inline-block; margin: 0 10px 5px 0; font-size: 13px; }
+.radar-card-footer .route-tags { margin-top: 0; }
+.radar-follow { color: #176451; }
+.radar-catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.radar-catalog .radar-card { display: flex; flex-direction: column; margin: 0; }
+.radar-catalog .radar-card-footer { margin-top: auto; }
+.radar-empty, .radar-table {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+.radar-empty { color: var(--muted); }
+.radar-index-tools { margin-bottom: 14px; }
+.radar-index-tools p { flex: 1 1 270px; }
+.radar-table { overflow: auto; padding: 0; }
+.radar-table table { width: 100%; min-width: 700px; border-collapse: collapse; text-align: left; font-size: 14px; }
+.radar-table :is(th, td) { padding: 12px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.radar-table th { background: #edf5f2; white-space: nowrap; }
+.radar-table tr:last-child td { border-bottom: 0; }
+.radar-table small { display: block; color: var(--muted); }
+.radar-table .radar-notes { max-width: 240px; min-width: 110px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.radar-row-actions { gap: 4px; }
+.radar-row-actions button { white-space: nowrap; }
+.radar-more { margin-top: 8px; }
+.radar-dialog {
+  width: min(575px, calc(100% - 28px));
+  max-height: 88vh;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 12px 45px #142a2633;
+  overflow: auto;
+}
+.radar-dialog::backdrop { background: #112f2a80; }
+.radar-dialog h2 { font-size: 20px; }
+.radar-dialog .radar-controls { margin-bottom: 12px; }
+.radar-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.radar-topics { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 14px; padding: 6px 10px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+.radar-topics label { display: flex; align-items: center; gap: 5px; }
+.radar-form-message { color: #923f43; font-size: 14px; margin-bottom: 10px; }
+
+@media (max-width: 1050px) {
+  .radar-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .radar-filters > :first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .radar-catalog { grid-template-columns: minmax(0, 1fr); }
+  .radar-filters { padding: 11px; gap: 8px; }
+  .radar-tabs button { padding: 8px; }
+}
