@@ -12,12 +12,16 @@ import urllib.parse
 import urllib.request
 
 
+GITHUB_RETENTION = timedelta(days=90)
+GITHUB_API = "https://api.github.com"
+
+
 def get_json(url, token=None):
     headers = {"User-Agent": "viho-industry-radar", "Accept": "application/json"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=20) as response:
-        return json.load(response)
+        return json.load(response), response.headers.get("Link", "")
 
 
 def source_key(source):
@@ -32,13 +36,32 @@ def source_key(source):
     raise ValueError("Invalid source")
 
 
-def github_items(source, entity_id):
+def github_records(url, token):
+    seen = set()
+    while url:
+        target = urllib.parse.urlsplit(url)
+        if target.scheme != "https" or target.netloc != "api.github.com" or url in seen:
+            raise ValueError("Invalid GitHub pagination URL")
+        seen.add(url)
+        records, links = get_json(url, token)
+        if not isinstance(records, list):
+            raise ValueError("Unexpected GitHub response")
+        yield from records
+        next_page = re.search(r'<([^>]+)>;\s*rel="next"', links)
+        url = next_page.group(1) if next_page else None
+
+
+def github_items(source, entity_id, cutoff):
     repo = source["repo"]
     mode = source.get("mode", "releases")
-    records = get_json(f"https://api.github.com/repos/{repo}/{mode}?per_page=12", os.getenv("GH_TOKEN"))
-    if not isinstance(records, list):
-        raise ValueError("Unexpected GitHub response")
-    for item in records:
+    query = {"per_page": 100}
+    if mode == "commits":
+        # The API's "since" is exclusive, while the feed includes the cutoff.
+        since = cutoff.astimezone(timezone.utc) - timedelta(seconds=1)
+        query["since"] = since.strftime("%Y-%m-%dT%H:%M:%SZ")
+    url = f"{GITHUB_API}/repos/{repo}/{mode}?{urllib.parse.urlencode(query)}"
+    key = source_key(source)
+    for item in github_records(url, os.getenv("GH_TOKEN")):
         if mode == "commits":
             commit = item["commit"]
             title = commit["message"].partition("\n")[0]
@@ -48,9 +71,12 @@ def github_items(source, entity_id):
                 continue
             title = item["name"] or item["tag_name"]
             published = item["published_at"]
+        # Releases can be published out of order, so check each item's publication date.
+        if datetime.fromisoformat(published) < cutoff:
+            continue
         yield {
             "entityId": entity_id,
-            "source": source_key(source),
+            "source": key,
             "type": "github",
             "title": " ".join(title.split())[:220] or repo,
             "url": item["html_url"],
@@ -66,7 +92,7 @@ def x_items(accounts, token):
         "expansions": "author_id",
         "tweet.fields": "created_at",
     })
-    result = get_json(f"https://api.x.com/2/tweets/search/recent?{query}", token)
+    result, _ = get_json(f"https://api.x.com/2/tweets/search/recent?{query}", token)
     if "errors" in result or ("data" not in result and result.get("meta", {}).get("result_count") != 0):
         raise ValueError("Unexpected X response")
     authors = {user["id"]: user["username"].lower() for user in result.get("includes", {}).get("users", [])}
@@ -92,6 +118,7 @@ def collect(entities, previous, now):
         raise ValueError("Duplicate source")
     status = dict.fromkeys(sources, "ok")
     checked_at = now.isoformat(timespec="seconds")
+    github_cutoff = now - GITHUB_RETENTION
     items = []
 
     def read(keys, fetch):
@@ -105,7 +132,7 @@ def collect(entities, previous, now):
 
     with ThreadPoolExecutor(max_workers=6) as executor:
         github_jobs = [
-            executor.submit(read, [key], lambda e=entity_id, s=source: github_items(s, e))
+            executor.submit(read, [key], lambda e=entity_id, s=source: github_items(s, e, github_cutoff))
             for key, (entity_id, source) in sources.items() if source["type"] == "github"
         ]
         handles = {key[2:]: entity_id for key, (entity_id, _) in sources.items() if key.startswith("x:")}
@@ -124,8 +151,8 @@ def collect(entities, previous, now):
         if source not in sources or status[source] == "unconfigured":
             continue
         published = datetime.fromisoformat(item["publishedAt"])
-        retention_days = 7 if item["type"] == "x" else 90
-        if now - timedelta(days=retention_days) <= published <= now:
+        cutoff = now - timedelta(days=7) if item["type"] == "x" else github_cutoff
+        if cutoff <= published <= now:
             retained[item["url"]] = {**item, "entityId": sources[source][0]}
 
     last_success = previous.get("lastSuccess", {})
