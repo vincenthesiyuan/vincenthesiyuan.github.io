@@ -1,0 +1,8 @@
+{
+  "name": "viho-workspace-gateway",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "build": "node build.mjs", "test": "node --test" },
+  "dependencies": { "jose": "6.3.1" }
+}
