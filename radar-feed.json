@@ -1,11 +1,14 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-17T10:34:04+00:00",
+  "checkedAt": "2026-12-17T10:39:00+00:00",
   "sources": {
     "github:isaac-sim/IsaacLab:releases": "ok",
     "github:isaac-sim/IsaacSim:releases": "ok",
+    "x:nvidiarobotics": "unconfigured",
+    "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss": "ok",
     "github:google-deepmind/mujoco:releases": "ok",
     "github:google-deepmind/mujoco_warp:releases": "ok",
+    "x:googledeepmind": "unconfigured",
     "github:huggingface/lerobot:releases": "ok",
     "github:rerun-io/rerun:releases": "ok",
     "github:Physical-Intelligence/openpi:commits": "ok",
@@ -15,19 +18,25 @@
     "x:chelseabfinn": "unconfigured",
     "x:svlevine": "unconfigured",
     "x:ken_goldberg": "unconfigured",
-    "x:drfeifei": "unconfigured"
+    "x:drfeifei": "unconfigured",
+    "rss:https://bair.berkeley.edu/blog/feed.xml": "ok",
+    "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss": "ok",
+    "x:ieeespectrum": "unconfigured"
   },
   "lastSuccess": {
-    "github:isaac-sim/IsaacLab:releases": "2026-12-17T10:34:04+00:00",
-    "github:isaac-sim/IsaacSim:releases": "2026-12-17T10:34:04+00:00",
-    "github:google-deepmind/mujoco:releases": "2026-12-17T10:34:04+00:00",
-    "github:google-deepmind/mujoco_warp:releases": "2026-12-17T10:34:04+00:00",
-    "github:huggingface/lerobot:releases": "2026-12-17T10:34:04+00:00",
-    "github:rerun-io/rerun:releases": "2026-12-17T10:34:04+00:00",
-    "github:Physical-Intelligence/openpi:commits": "2026-12-17T10:34:04+00:00",
-    "github:industrial-edge/industrial-ai-vision-blueprint:commits": "2026-12-17T10:34:04+00:00",
-    "github:isl-org/Open3D:releases": "2026-12-17T10:34:04+00:00",
-    "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases": "2026-12-17T10:34:04+00:00"
+    "github:isaac-sim/IsaacLab:releases": "2026-12-17T10:39:00+00:00",
+    "github:isaac-sim/IsaacSim:releases": "2026-12-17T10:39:00+00:00",
+    "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss": "2026-12-17T10:39:00+00:00",
+    "github:google-deepmind/mujoco:releases": "2026-12-17T10:39:00+00:00",
+    "github:google-deepmind/mujoco_warp:releases": "2026-12-17T10:39:00+00:00",
+    "github:huggingface/lerobot:releases": "2026-12-17T10:39:00+00:00",
+    "github:rerun-io/rerun:releases": "2026-12-17T10:39:00+00:00",
+    "github:Physical-Intelligence/openpi:commits": "2026-12-17T10:39:00+00:00",
+    "github:industrial-edge/industrial-ai-vision-blueprint:commits": "2026-12-17T10:39:00+00:00",
+    "github:isl-org/Open3D:releases": "2026-12-17T10:39:00+00:00",
+    "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases": "2026-12-17T10:39:00+00:00",
+    "rss:https://bair.berkeley.edu/blog/feed.xml": "2026-12-17T10:39:00+00:00",
+    "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss": "2026-12-17T10:39:00+00:00"
   },
   "entities": [
     {
@@ -49,6 +58,14 @@
         {
           "type": "github",
           "repo": "isaac-sim/IsaacSim"
+        },
+        {
+          "type": "x",
+          "handle": "NVIDIARobotics"
+        },
+        {
+          "type": "rss",
+          "url": "https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss"
         }
       ]
     },
@@ -70,6 +87,10 @@
         {
           "type": "github",
           "repo": "google-deepmind/mujoco_warp"
+        },
+        {
+          "type": "x",
+          "handle": "GoogleDeepMind"
         }
       ]
     },
@@ -244,6 +265,45 @@
           "handle": "drfeifei"
         }
       ]
+    },
+    {
+      "id": "bair",
+      "name": "Berkeley AI Research",
+      "kind": "organization",
+      "topics": [
+        "robotics",
+        "grasping",
+        "vision"
+      ],
+      "website": "https://bair.berkeley.edu/blog/",
+      "focus": "机器人学习、视觉与机器学习研究",
+      "sources": [
+        {
+          "type": "rss",
+          "url": "https://bair.berkeley.edu/blog/feed.xml"
+        }
+      ]
+    },
+    {
+      "id": "ieee-spectrum-robotics",
+      "name": "IEEE Spectrum Robotics",
+      "kind": "news",
+      "topics": [
+        "robotics",
+        "industrial-ai"
+      ],
+      "website": "https://spectrum.ieee.org/robotics",
+      "focus": "机器人产业报道、产品与研究动态",
+      "sources": [
+        {
+          "type": "rss",
+          "url": "https://spectrum.ieee.org/feeds/topic/robotics.rss"
+        },
+        {
+          "type": "x",
+          "handle": "IEEESpectrum"
+        }
+      ]
     }
   ],
   "items": [
@@ -272,6 +332,54 @@
       "publishedAt": "2026-12-16T16:14:12Z"
     },
     {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Ping-Pong Robot Is a Breakthrough for Humanoids",
+      "url": "https://spectrum.ieee.org/ping-pong-humanoid-robot",
+      "publishedAt": "2026-12-16T15:00:02+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "How TARSBOT Is Moving Embodied AI From Demonstrations to Factory Floors",
+      "url": "https://spectrum.ieee.org/tarsbot-embodied-ai-factory-robots",
+      "publishedAt": "2026-12-15T09:00:02+00:00"
+    },
+    {
+      "entityId": "bair",
+      "source": "rss:https://bair.berkeley.edu/blog/feed.xml",
+      "type": "rss",
+      "title": "BAIR at CDC 2026",
+      "url": "https://bair.berkeley.edu/blog/2026/12/14/bair-at-cdc-2026/",
+      "publishedAt": "2026-12-14T09:00:00+00:00"
+    },
+    {
+      "entityId": "bair",
+      "source": "rss:https://bair.berkeley.edu/blog/feed.xml",
+      "type": "rss",
+      "title": "Scaling Laws for Rosetta Neurons: Universality, Superposition, and Specialization",
+      "url": "https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/",
+      "publishedAt": "2026-12-14T08:00:00+00:00"
+    },
+    {
+      "entityId": "bair",
+      "source": "rss:https://bair.berkeley.edu/blog/feed.xml",
+      "type": "rss",
+      "title": "Finite Difference Flow Optimization: RL Post-Training for Flow-Based Image Generators",
+      "url": "https://bair.berkeley.edu/blog/2026/12/13/fdfo/",
+      "publishedAt": "2026-12-13T09:00:00+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: Kangaroo Hit the Beach for Some Fun in the Sun",
+      "url": "https://spectrum.ieee.org/video-friday-pal-robotics-kangaroo",
+      "publishedAt": "2026-12-11T17:30:02+00:00"
+    },
+    {
       "entityId": "rerun",
       "source": "github:rerun-io/rerun:releases",
       "type": "github",
@@ -296,12 +404,76 @@
       "publishedAt": "2026-12-10T15:58:04Z"
     },
     {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Russia Wants to Protect Its Data Centers From Drone Attacks",
+      "url": "https://spectrum.ieee.org/russian-data-centers-drone-attacks",
+      "publishedAt": "2026-12-08T13:00:01+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "The Ups and Downs of Robot Sounds",
+      "url": "https://spectrum.ieee.org/robot-sounds",
+      "publishedAt": "2026-12-05T14:00:01+00:00"
+    },
+    {
+      "entityId": "bair",
+      "source": "rss:https://bair.berkeley.edu/blog/feed.xml",
+      "type": "rss",
+      "title": "Fantastic ML Discoveries and Where to Find Them",
+      "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+      "publishedAt": "2026-12-05T09:00:00+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: The Robot You’ll Want to Hug",
+      "url": "https://spectrum.ieee.org/video-friday-general-purpose-robot",
+      "publishedAt": "2026-12-04T17:00:01+00:00"
+    },
+    {
+      "entityId": "bair",
+      "source": "rss:https://bair.berkeley.edu/blog/feed.xml",
+      "type": "rss",
+      "title": "BAIR at NeurIPS 2026",
+      "url": "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/",
+      "publishedAt": "2026-12-04T09:00:00+00:00"
+    },
+    {
       "entityId": "rerun",
       "source": "github:rerun-io/rerun:releases",
       "type": "github",
       "title": "0.45.0",
       "url": "https://github.com/rerun-io/rerun/releases/tag/0.45.0",
       "publishedAt": "2026-12-03T14:52:34Z"
+    },
+    {
+      "entityId": "bair",
+      "source": "rss:https://bair.berkeley.edu/blog/feed.xml",
+      "type": "rss",
+      "title": "Delete the Paper, Beat the Authors: Introducing FrontierCS 2",
+      "url": "https://bair.berkeley.edu/blog/2026/12/03/fcs2/",
+      "publishedAt": "2026-12-03T09:00:00+00:00"
+    },
+    {
+      "entityId": "bair",
+      "source": "rss:https://bair.berkeley.edu/blog/feed.xml",
+      "type": "rss",
+      "title": "How to Peel with a Knife: Aligning Fine-Grained Manipulation with Human Preference",
+      "url": "https://bair.berkeley.edu/blog/2026/12/02/peel/",
+      "publishedAt": "2026-12-02T09:00:00+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "[News] NVIDIA Robotics Announcements | NVIDIA GTC DC 2026",
+      "url": "https://forums.developer.nvidia.com/t/news-nvidia-robotics-announcements-nvidia-gtc-dc-2026/390860",
+      "publishedAt": "2026-12-01T20:04:54+00:00"
     },
     {
       "entityId": "deepmind",
@@ -328,12 +500,68 @@
       "publishedAt": "2026-11-25T15:11:23Z"
     },
     {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "How DARPA Challenged Teams to Bring Robots Into Disaster Triage",
+      "url": "https://spectrum.ieee.org/darpa-triage-challenge-final-robots",
+      "publishedAt": "2026-11-25T15:00:03+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "[Blog] Four new builds with frontier AI agents and NVIDIA Omniverse libraries",
+      "url": "https://forums.developer.nvidia.com/t/blog-four-new-builds-with-frontier-ai-agents-and-nvidia-omniverse-libraries/389743",
+      "publishedAt": "2026-11-21T00:33:10+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "[Resources] Build Training-Ready Physical AI Datasets With Two Prompts",
+      "url": "https://forums.developer.nvidia.com/t/resources-build-training-ready-physical-ai-datasets-with-two-prompts/389723",
+      "publishedAt": "2026-11-20T18:57:32+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: Drone Squeezes Itself to Fit Through Tight Spaces",
+      "url": "https://spectrum.ieee.org/video-friday-morphing-robots-quadrotor",
+      "publishedAt": "2026-11-20T17:30:03+00:00"
+    },
+    {
       "entityId": "universal-robots",
       "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
       "type": "github",
       "title": "6.3.1",
       "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/6.3.1",
       "publishedAt": "2026-11-20T06:45:02Z"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "[News] NVIDIA Cosmos Reaches 20 Million Downloads on Hugging Face",
+      "url": "https://forums.developer.nvidia.com/t/news-nvidia-cosmos-reaches-20-million-downloads-on-hugging-face/389335",
+      "publishedAt": "2026-11-16T21:00:02+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Can Robots Bring Stroke Surgery to Remote Hospitals?",
+      "url": "https://spectrum.ieee.org/telesurgery-stroke",
+      "publishedAt": "2026-11-16T14:00:02+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "28 Zero-Day Findings in Under Two Days. Is Robotics Security Keeping Pace?",
+      "url": "https://spectrum.ieee.org/zero-day-robotics-vulnerabilities-vicone-security",
+      "publishedAt": "2026-11-16T10:00:01+00:00"
     },
     {
       "entityId": "universal-robots",
@@ -350,6 +578,30 @@
       "title": "2.17.0",
       "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/2.17.0",
       "publishedAt": "2026-11-16T07:18:18Z"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Why Skydio Built a Lopsided Drone",
+      "url": "https://spectrum.ieee.org/skydio-f10-lightrunner-asymmetrical-drone",
+      "publishedAt": "2026-11-15T14:00:02+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "[Livestream] Accelerate Visual AI Agents on NVIDIA Jetson with VSS 3.3 and Cosmos",
+      "url": "https://forums.developer.nvidia.com/t/livestream-accelerate-visual-ai-agents-on-nvidia-jetson-with-vss-3-3-and-cosmos/389019",
+      "publishedAt": "2026-11-14T00:39:20+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: NASA PROMISEs a New Moon Rover",
+      "url": "https://spectrum.ieee.org/video-friday-moon-rover-promise",
+      "publishedAt": "2026-11-13T17:30:03+00:00"
     },
     {
       "entityId": "universal-robots",
@@ -416,6 +668,54 @@
       "publishedAt": "2026-11-11T15:25:00Z"
     },
     {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "[Blog] Turn Human Demonstrations Into Robot Training Data With RLWRLD and NVIDIA Cosmos",
+      "url": "https://forums.developer.nvidia.com/t/blog-turn-human-demonstrations-into-robot-training-data-with-rlwrld-and-nvidia-cosmos/388607",
+      "publishedAt": "2026-11-10T00:07:08+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "[NEWS] NVIDIA at CoRL 2026: Advancing Robot Learning",
+      "url": "https://forums.developer.nvidia.com/t/news-nvidia-at-corl-2026-advancing-robot-learning/388596",
+      "publishedAt": "2026-11-09T20:59:06+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Can Agentic Robotics Solve Robotics’ Data-Scaling Problem?",
+      "url": "https://spectrum.ieee.org/agentic-robotics",
+      "publishedAt": "2026-11-09T14:00:02+00:00"
+    },
+    {
+      "entityId": "bair",
+      "source": "rss:https://bair.berkeley.edu/blog/feed.xml",
+      "type": "rss",
+      "title": "BAIR at CoRL 2026",
+      "url": "https://bair.berkeley.edu/blog/2026/11/09/bair-at-corl-2026/",
+      "publishedAt": "2026-11-09T09:00:00+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "[NEWS] SimReady Assets Reach 1 Million Downloads on Hugging Face",
+      "url": "https://forums.developer.nvidia.com/t/news-simready-assets-reach-1-million-downloads-on-hugging-face/388245",
+      "publishedAt": "2026-11-06T23:29:22+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: Room-Scale Cable-Driven Home Robot Tidies Up",
+      "url": "https://spectrum.ieee.org/video-friday-home-cable-robot",
+      "publishedAt": "2026-11-06T17:00:03+00:00"
+    },
+    {
       "entityId": "deepmind",
       "source": "github:google-deepmind/mujoco:releases",
       "type": "github",
@@ -448,12 +748,68 @@
       "publishedAt": "2026-11-04T18:53:00Z"
     },
     {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Are Drone Ports the Next Annoying Tech Neighbor?",
+      "url": "https://spectrum.ieee.org/drone-delivery-noise",
+      "publishedAt": "2026-11-04T18:47:21+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "Livestream: Develop a Robot Policy with Agent Skills and NVIDIA Cosmos 3 Edge on Viam",
+      "url": "https://forums.developer.nvidia.com/t/livestream-develop-a-robot-policy-with-agent-skills-and-nvidia-cosmos-3-edge-on-viam/387491",
+      "publishedAt": "2026-10-31T05:03:13+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: Spot Plays to Show Its Whole-Body Manipulation",
+      "url": "https://spectrum.ieee.org/video-friday-whole-body-manipulation",
+      "publishedAt": "2026-10-30T16:30:03+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "NVIDIA Isaac Lab 3.0 Now Available",
+      "url": "https://forums.developer.nvidia.com/t/nvidia-isaac-lab-3-0-now-available/387354",
+      "publishedAt": "2026-10-29T17:41:48+00:00"
+    },
+    {
       "entityId": "rerun",
       "source": "github:rerun-io/rerun:releases",
       "type": "github",
       "title": "0.41.0",
       "url": "https://github.com/rerun-io/rerun/releases/tag/0.41.0",
       "publishedAt": "2026-10-28T18:11:49Z"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "[Livestream] 10/28 at 9AM PDT - Cosmos 3 Super on Nebius: Latency vs. Throughput",
+      "url": "https://forums.developer.nvidia.com/t/livestream-10-28-at-9am-pdt-cosmos-3-super-on-nebius-latency-vs-throughput/387164",
+      "publishedAt": "2026-10-27T20:53:57+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Your Robot’s Safety Functions Already Work. What If the Input Lies?",
+      "url": "https://spectrum.ieee.org/ai-robot-safety-cybersecurity-vicone",
+      "publishedAt": "2026-10-27T16:14:39+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: Quadruped Robot Solves Giant Rubik’s Cube by Itself",
+      "url": "https://spectrum.ieee.org/video-friday-rubiks-cube-robot",
+      "publishedAt": "2026-10-23T15:30:02+00:00"
     },
     {
       "entityId": "deepmind",
@@ -504,6 +860,14 @@
       "publishedAt": "2026-10-21T07:53:54Z"
     },
     {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "NVIDIA Robotics Announcements | NVIDIA GTC Berlin 2026",
+      "url": "https://forums.developer.nvidia.com/t/nvidia-robotics-announcements-nvidia-gtc-berlin-2026/386456",
+      "publishedAt": "2026-10-21T06:47:50+00:00"
+    },
+    {
       "entityId": "universal-robots",
       "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
       "type": "github",
@@ -526,6 +890,22 @@
       "title": "v3.0.0",
       "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0",
       "publishedAt": "2026-10-20T02:05:51Z"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "The Robot I Didn’t Expect to Build",
+      "url": "https://spectrum.ieee.org/agility-robotics-digit-5-redesign",
+      "publishedAt": "2026-10-19T13:00:03+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: When Two Robots Become One",
+      "url": "https://spectrum.ieee.org/video-friday-reconfigurable-robots",
+      "publishedAt": "2026-10-16T16:30:02+00:00"
     },
     {
       "entityId": "nvidia",
@@ -560,12 +940,44 @@
       "publishedAt": "2026-10-14T03:05:54Z"
     },
     {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Q&A: Mars Perseverance Rover Sets a Distance Record",
+      "url": "https://spectrum.ieee.org/mars-rover-distance-record",
+      "publishedAt": "2026-10-13T15:02:04+00:00"
+    },
+    {
       "entityId": "rerun",
       "source": "github:rerun-io/rerun:releases",
       "type": "github",
       "title": "0.39.0",
       "url": "https://github.com/rerun-io/rerun/releases/tag/0.39.0",
       "publishedAt": "2026-10-12T14:27:39Z"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: Robot Decommissioning Takes a Fun Turn",
+      "url": "https://spectrum.ieee.org/video-friday-reachy-mini-raps",
+      "publishedAt": "2026-10-09T15:30:02+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "This Disembodied Hand Is All the Robot You Need",
+      "url": "https://spectrum.ieee.org/walking-robotic-hand",
+      "publishedAt": "2026-10-08T12:00:02+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "HiPHI: A Large-Scale Benchmark for High-Precision Human Motion and Object Interaction",
+      "url": "https://content.knowledgehub.wiley.com/hiphi-a-large-scale-benchmark-for-high-precision-human-motion-and-object-interaction/",
+      "publishedAt": "2026-10-07T13:49:48+00:00"
     },
     {
       "entityId": "deepmind",
@@ -584,6 +996,62 @@
       "publishedAt": "2026-10-05T14:58:18Z"
     },
     {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: Albatross Falls, Spins, Self-Rights, and Sails Away",
+      "url": "https://spectrum.ieee.org/video-friday-bioinspired-robotics",
+      "publishedAt": "2026-10-02T16:30:02+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Atlas Robot’s New Hand May Outperform Humanlike Designs",
+      "url": "https://spectrum.ieee.org/robust-robot-hand",
+      "publishedAt": "2026-10-01T14:40:12+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "A Day in the Life of a Roboticist: Charlie Kemp",
+      "url": "https://robotsguide.com/learn/a-day-in-the-life-of-a-roboticist-charlie-kemp",
+      "publishedAt": "2026-09-28T21:48:56+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: Life’s Better With a Little Robot Goose",
+      "url": "https://spectrum.ieee.org/video-friday-goose-household-robots",
+      "publishedAt": "2026-09-25T16:00:04+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Mexican EPICS in IEEE Team Builds Portable Educational Platform",
+      "url": "https://spectrum.ieee.org/epics-in-ieee-portable-educational",
+      "publishedAt": "2026-09-24T18:00:04+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "NVIDIA Video to Data (V2D) Challenge: Turn Videos into Robot Skills",
+      "url": "https://forums.developer.nvidia.com/t/nvidia-video-to-data-v2d-challenge-turn-videos-into-robot-skills/384031",
+      "publishedAt": "2026-09-22T23:41:21+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "NVIDIA Isaac ROS 5.0 is Officially Here",
+      "url": "https://forums.developer.nvidia.com/t/nvidia-isaac-ros-5-0-is-officially-here/384027",
+      "publishedAt": "2026-09-22T22:13:40+00:00"
+    },
+    {
       "entityId": "deepmind",
       "source": "github:google-deepmind/mujoco_warp:releases",
       "type": "github",
@@ -598,6 +1066,22 @@
       "title": "3.14.0",
       "url": "https://github.com/google-deepmind/mujoco/releases/tag/3.14.0",
       "publishedAt": "2026-09-22T16:52:58Z"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Barbara Mazzolai Wants to Build a New Field of Robotics",
+      "url": "https://spectrum.ieee.org/sustainability-robotics-barbara-mazzolai",
+      "publishedAt": "2026-09-22T14:00:04+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "Community Guide to ROSCon 2026 - Toronto",
+      "url": "https://forums.developer.nvidia.com/t/community-guide-to-roscon-2026-toronto/383670",
+      "publishedAt": "2026-09-18T22:17:16+00:00"
     },
     {
       "entityId": "nvidia",
