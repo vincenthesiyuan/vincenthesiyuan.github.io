@@ -19,7 +19,7 @@
 .radar-tabs button[aria-pressed="true"] { color: #155744; background: #e2f1ea; }
 .radar-filters {
   display: grid;
-  grid-template-columns: minmax(140px, 1.5fr) repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: minmax(140px, 1.5fr) repeat(4, minmax(0, 1fr)) auto;
   align-items: end;
   gap: 12px;
   margin: 18px 0;

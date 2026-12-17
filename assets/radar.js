@@ -4,7 +4,8 @@ const liveFeed = "https://raw.githubusercontent.com/vincenthesiyuan/vincenthesiy
 const catalogFile = new URL("../radar/sources.json", import.meta.url);
 const sourceEditor = "https://github.com/vincenthesiyuan/vincenthesiyuan.github.io/edit/master/radar/sources.json";
 const topics = {vision:"3D 视觉", simulation:"物理仿真", robotics:"机器人", grasping:"机械臂抓取", "industrial-ai":"工业 AI"};
-const kinds = {company:"公司", researcher:"研究员", organization:"开源组织"};
+const kinds = {company:"企业", researcher:"研究员", organization:"机构与开源组织", news:"资讯号"};
+const sourceTypes = {x:"X", rss:"官网与资讯", github:"GitHub"};
 const statuses = {watching:"跟踪中", paused:"已暂停"};
 const date = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Shanghai", year:"numeric", month:"2-digit", day:"2-digit"});
 const time = new Intl.DateTimeFormat("sv-SE", {timeZone:"Asia/Shanghai", year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit"});
@@ -45,9 +46,8 @@ function indexEntry(value) {
 }
 
 function matchesEntity(entry, entity) {
-  const handle = handleOf(entity);
   return entry.id === entity.id || (entry.kind === entity.kind && normalized(entry.name) === normalized(entity.name)) ||
-    (handle && normalized(entry.handle) === normalized(handle));
+    (entry.handle && entity.sources?.some(source => source.type === "x" && normalized(entry.handle) === normalized(source.handle)));
 }
 
 async function json(url) {
@@ -62,7 +62,7 @@ export function createRadar() {
   root.innerHTML = `
     <header class="page-heading">
       <h1>行业雷达</h1>
-      <p>查看产业和研究动态，积累值得持续关注的公司与研究员。</p>
+      <p>按北京时间查看研究员、企业、机构和资讯号的最新动态。</p>
     </header>
     <div class="radar-controls">
       <div class="radar-tabs" role="group" aria-label="雷达视图">
@@ -76,6 +76,7 @@ export function createRadar() {
       <label>搜索<input type="search" name="radar-query" placeholder="公司、研究员、动态标题"></label>
       <label>领域<select name="radar-topic"><option value="">全部领域</option>${options(topics)}</select></label>
       <label>对象类型<select name="radar-kind"><option value="">全部类型</option>${options(kinds)}</select></label>
+      <label data-feed-only>来源<select name="radar-source"><option value="">全部来源</option>${options(sourceTypes)}</select></label>
       <label data-feed-only>日期（北京时间）<input type="date" name="radar-date"></label>
       <label class="radar-check" data-feed-only><input type="checkbox" name="radar-only">只看跟踪中</label>
     </div>
@@ -129,17 +130,24 @@ export function createRadar() {
   function feed() {
     const {snapshot, items, loading, catalog, entityId} = state;
     const byId = new Map(catalog.map(entity => [entity.id, entity]));
+    const following = catalog.filter(entity => state.index.some(entry => entry.status === "watching" && matchesEntity(entry, entity)));
+    const followingIds = new Set(following.map(entity => entity.id));
+    const onlyFollowing = input("only").checked;
+    const sourceFilter = input("source").value;
     const visible = items.filter(item => {
       const entity = byId.get(item.entityId);
-      return entity && (!entityId || entity.id === entityId) && filtered(entity, item.title) &&
+      return entity && (!entityId || entity.id === entityId) &&
+        filtered(entity, [item.title, item.handle].join(" ")) &&
+        (!sourceFilter || item.type === sourceFilter) &&
         (!input("date").value || date.format(new Date(item.publishedAt)) === input("date").value) &&
-        (!input("only").checked || state.index.some(entry => entry.status === "watching" && matchesEntity(entry, entity)));
+        (!onlyFollowing || followingIds.has(entity.id));
     });
     const sourceStates = Object.entries(snapshot?.sources ?? {});
     const failed = sourceStates.filter(([, status]) => status === "error");
-    const xUnavailable = sourceStates.some(([, status]) => status === "unconfigured");
+    const xUnavailable = sourceStates.some(([key, status]) => key.startsWith("x:") && status === "unconfigured");
+    const stale = snapshot && Date.now() - Date.parse(snapshot.checkedAt) > 36 * 3600_000;
     const health = snapshot
-      ? `最近检查 ${time.format(new Date(snapshot.checkedAt))}（北京时间）${xUnavailable ? " · X 自动采集待配置" : ""}`
+      ? `最近检查 ${time.format(new Date(snapshot.checkedAt))}（北京时间）${stale ? " · 快照超过 36 小时，以下是已有动态" : ""}${xUnavailable ? " · X 自动采集待配置" : ""}`
       : loading ? "正在读取动态…" : "每日采集快照暂不可用，仍可浏览来源目录。";
     const failures = failed.length ? `<details class="radar-health">
       <summary>${failed.length} 个来源本次读取失败</summary><ul>${failed.map(([key]) => `<li>${escape(key)}
@@ -153,13 +161,19 @@ export function createRadar() {
       const heading = day === previousDay ? "" : `<h2 class="radar-day">${day}</h2>`;
       previousDay = day;
       return heading + `<article class="radar-card">
-        <div class="radar-meta"><span>${escape(entity.name)}</span><span>${item.type === "x" ? "X 动态" : "GitHub"} · ${time.format(new Date(item.publishedAt)).slice(11)}</span></div>
+        <div class="radar-meta"><span>${escape(entity.name)} · ${escape(kinds[entity.kind])}${followingIds.has(entity.id) ? " · 跟踪中" : ""}</span><span>${escape(sourceTypes[item.type])} · ${time.format(new Date(item.publishedAt)).slice(11)}</span></div>
         <h3>${link(item.url, item.title)}</h3>
         <div class="radar-card-footer"><div class="route-tags">${tags(entity.topics)}</div>${followButton(entity, item)}</div>
       </article>`;
     }).join("");
-    return `<p class="muted">${health}</p>${failures}${selection}${cards ||
-      (loading ? "" : '<p class="radar-empty">当前筛选下没有动态。</p>')}${visible.length > state.limit
+    let empty = "当前筛选下没有动态。";
+    if (!snapshot) empty = "";
+    else if (sourceFilter === "x" && xUnavailable) empty = "X 原帖采集尚未配置，配置完成后会在这里显示。";
+    else if (onlyFollowing && !followingIds.size) empty = "暂无已跟踪的自动采集来源。可以从来源目录加入跟踪。";
+    else if (!items.length) empty = "本次快照没有采集到动态。可以查看上方的来源状态。";
+    const retry = !snapshot && !loading ? '<button type="button" class="quiet" data-radar="refresh">重试读取</button>' : "";
+    return `<p class="muted">${health}</p>${failures}${retry}${selection}${cards ||
+      (loading || !empty ? "" : `<p class="radar-empty">${empty}</p>`)}${visible.length > state.limit
       ? '<button class="quiet radar-more" type="button" data-radar="more">加载更多动态</button>' : ""}`;
   }
 
@@ -167,12 +181,14 @@ export function createRadar() {
     const cards = state.catalog.filter(entity => filtered(entity)).map(entity =>
       `<article class="radar-card"><div class="radar-meta"><span>${kinds[entity.kind]}</span></div>
       <h3>${link(entity.website, entity.name) || escape(entity.name)}</h3><p>${escape(entity.focus)}</p>
-      <div class="radar-source-links">${entity.sources.map(source => source.type === "x"
-        ? link("https://x.com/" + source.handle, "@" + source.handle)
-        : link("https://github.com/" + source.repo, source.repo)).join("")}</div>
+      <div class="radar-source-links">${entity.sources.map(source => ({
+        x: () => link("https://x.com/" + source.handle, "@" + source.handle),
+        github: () => link("https://github.com/" + source.repo, source.repo),
+        rss: () => link(source.url, "RSS"),
+      })[source.type]?.()).join("")}</div>
       <div class="radar-card-footer"><div class="route-tags">${tags(entity.topics)}</div>${followButton(entity)}</div>
       </article>`).join("");
-    return `<p class="muted">自动采集的公司、项目和 X 账号由 ${link(sourceEditor, "GitHub 来源清单")} 管理。</p>
+    return `<p class="muted">自动采集的 X、RSS 和 GitHub 来源由 ${link(sourceEditor, "GitHub 来源清单")} 管理。</p>
       <div class="radar-catalog">${cards}</div>${cards ? "" : `<p class="radar-empty">${state.loading ? "正在读取来源…" : "没有匹配的来源。"}</p>`}`;
   }
 
@@ -184,7 +200,7 @@ export function createRadar() {
         <td><strong>${escape(entry.name)}</strong><small>${kinds[entry.kind]} · ${statuses[entry.status]}</small></td>
         <td><div class="route-tags">${tags(entry.topics)}</div></td>
         <td class="radar-source-links">${link(entry.website, "官网")}${link(entry.handle && "https://x.com/" + entry.handle, "@" + entry.handle)}${link(entry.reference, "收录来源")}</td>
-        <td>${latest ? link(latest.url, date.format(new Date(latest.publishedAt))) : entity ? "暂无动态" : "手动跟踪"}</td>
+        <td>${latest ? link(latest.url, date.format(new Date(latest.publishedAt))) : entity ? "暂无动态" : entry.handle ? link(sourceEditor, "加入采集目录") : "手动跟踪"}</td>
         <td class="radar-notes">${escape(entry.notes) || "—"}</td>
         <td><div class="radar-row-actions">
           ${latest ? `<button class="quiet" type="button" data-radar="entity" data-id="${escape(entity.id)}">看动态</button>` : ""}
@@ -295,11 +311,12 @@ export function createRadar() {
       case "entity":
         state.view = "feed";
         state.entityId = id;
-        for (const key of ["query", "kind", "topic", "date"]) input(key).value = "";
+        for (const key of ["query", "kind", "topic", "date", "source"]) input(key).value = "";
         input("only").checked = false;
         render();
         break;
       case "clear-entity": state.entityId = ""; render(); break;
+      case "refresh": void loadFeed(); break;
       case "more": state.limit += 30; render(); break;
       case "import": find("#radar-import").click(); break;
       case "export": {
@@ -338,17 +355,26 @@ export function createRadar() {
     render();
   }).catch(() => { message.textContent = "浏览器存储不可用，仍可浏览动态和来源。"; });
 
-  json(liveFeed).then(snapshot => {
-    if (snapshot.version !== 1 || !Number.isFinite(Date.parse(snapshot.checkedAt)) ||
-        !Array.isArray(snapshot.entities) || !Array.isArray(snapshot.items)) throw new Error("Invalid feed");
-    state.snapshot = snapshot;
-    state.catalog = snapshot.entities;
-    state.items = snapshot.items.filter(item => https(item.url) && Number.isFinite(Date.parse(item.publishedAt)));
-  }).catch(async () => {
-    try { state.catalog = (await json(catalogFile)).entities; }
-    catch { message.textContent = "来源目录暂时无法读取，请刷新页面重试。"; }
-  }).finally(() => { state.loading = false; render(); });
+  async function loadFeed() {
+    state.loading = true;
+    render();
+    try {
+      const snapshot = await json(liveFeed);
+      if (snapshot.version !== 1 || !Number.isFinite(Date.parse(snapshot.checkedAt)) ||
+          !Array.isArray(snapshot.entities) || !Array.isArray(snapshot.items)) throw new Error("Invalid feed");
+      state.snapshot = snapshot;
+      state.catalog = snapshot.entities;
+      state.items = snapshot.items.filter(item => Object.hasOwn(sourceTypes, item.type) &&
+        https(item.url) && Number.isFinite(Date.parse(item.publishedAt)));
+    } catch {
+      try { state.catalog = (await json(catalogFile)).entities; }
+      catch { message.textContent = "来源目录暂时无法读取，请刷新页面重试。"; }
+    } finally {
+      state.loading = false;
+      render();
+    }
+  }
 
-  render();
+  void loadFeed();
   return root;
 }
