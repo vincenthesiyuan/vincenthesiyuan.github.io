@@ -1,0 +1,611 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-17T10:34:04+00:00",
+  "sources": {
+    "github:isaac-sim/IsaacLab:releases": "ok",
+    "github:isaac-sim/IsaacSim:releases": "ok",
+    "github:google-deepmind/mujoco:releases": "ok",
+    "github:google-deepmind/mujoco_warp:releases": "ok",
+    "github:huggingface/lerobot:releases": "ok",
+    "github:rerun-io/rerun:releases": "ok",
+    "github:Physical-Intelligence/openpi:commits": "ok",
+    "github:industrial-edge/industrial-ai-vision-blueprint:commits": "ok",
+    "github:isl-org/Open3D:releases": "ok",
+    "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases": "ok",
+    "x:chelseabfinn": "unconfigured",
+    "x:svlevine": "unconfigured",
+    "x:ken_goldberg": "unconfigured",
+    "x:drfeifei": "unconfigured"
+  },
+  "lastSuccess": {
+    "github:isaac-sim/IsaacLab:releases": "2026-12-17T10:34:04+00:00",
+    "github:isaac-sim/IsaacSim:releases": "2026-12-17T10:34:04+00:00",
+    "github:google-deepmind/mujoco:releases": "2026-12-17T10:34:04+00:00",
+    "github:google-deepmind/mujoco_warp:releases": "2026-12-17T10:34:04+00:00",
+    "github:huggingface/lerobot:releases": "2026-12-17T10:34:04+00:00",
+    "github:rerun-io/rerun:releases": "2026-12-17T10:34:04+00:00",
+    "github:Physical-Intelligence/openpi:commits": "2026-12-17T10:34:04+00:00",
+    "github:industrial-edge/industrial-ai-vision-blueprint:commits": "2026-12-17T10:34:04+00:00",
+    "github:isl-org/Open3D:releases": "2026-12-17T10:34:04+00:00",
+    "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases": "2026-12-17T10:34:04+00:00"
+  },
+  "entities": [
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "kind": "company",
+      "topics": [
+        "simulation",
+        "robotics",
+        "industrial-ai"
+      ],
+      "website": "https://developer.nvidia.com/isaac",
+      "focus": "Isaac、Newton、合成数据与工业数字孪生",
+      "sources": [
+        {
+          "type": "github",
+          "repo": "isaac-sim/IsaacLab"
+        },
+        {
+          "type": "github",
+          "repo": "isaac-sim/IsaacSim"
+        }
+      ]
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind",
+      "kind": "company",
+      "topics": [
+        "simulation",
+        "robotics"
+      ],
+      "website": "https://deepmind.google/",
+      "focus": "MuJoCo 与机器人学习",
+      "sources": [
+        {
+          "type": "github",
+          "repo": "google-deepmind/mujoco"
+        },
+        {
+          "type": "github",
+          "repo": "google-deepmind/mujoco_warp"
+        }
+      ]
+    },
+    {
+      "id": "hugging-face",
+      "name": "Hugging Face",
+      "kind": "company",
+      "topics": [
+        "robotics",
+        "grasping"
+      ],
+      "website": "https://huggingface.co/lerobot",
+      "focus": "LeRobot、机器人数据集与操作策略",
+      "sources": [
+        {
+          "type": "github",
+          "repo": "huggingface/lerobot"
+        }
+      ]
+    },
+    {
+      "id": "rerun",
+      "name": "Rerun",
+      "kind": "company",
+      "topics": [
+        "vision",
+        "robotics"
+      ],
+      "website": "https://rerun.io/",
+      "focus": "点云、时序传感器数据与机器人可视化",
+      "sources": [
+        {
+          "type": "github",
+          "repo": "rerun-io/rerun"
+        }
+      ]
+    },
+    {
+      "id": "physical-intelligence",
+      "name": "Physical Intelligence",
+      "kind": "company",
+      "topics": [
+        "robotics",
+        "grasping"
+      ],
+      "website": "https://www.pi.website/",
+      "focus": "通用机器人策略与 VLA 模型",
+      "sources": [
+        {
+          "type": "github",
+          "repo": "Physical-Intelligence/openpi",
+          "mode": "commits"
+        }
+      ]
+    },
+    {
+      "id": "siemens",
+      "name": "Siemens",
+      "kind": "company",
+      "topics": [
+        "industrial-ai",
+        "vision"
+      ],
+      "website": "https://developer.siemens.com/industrial-edge/overview.html",
+      "focus": "工业 AI、机器视觉与边缘应用工具链",
+      "sources": [
+        {
+          "type": "github",
+          "repo": "industrial-edge/industrial-ai-vision-blueprint",
+          "mode": "commits"
+        }
+      ]
+    },
+    {
+      "id": "open3d",
+      "name": "Open3D",
+      "kind": "organization",
+      "topics": [
+        "vision"
+      ],
+      "website": "https://www.open3d.org/",
+      "focus": "3D 数据处理、配准与重建",
+      "sources": [
+        {
+          "type": "github",
+          "repo": "isl-org/Open3D"
+        }
+      ]
+    },
+    {
+      "id": "universal-robots",
+      "name": "Universal Robots",
+      "kind": "company",
+      "topics": [
+        "robotics",
+        "grasping",
+        "industrial-ai"
+      ],
+      "website": "https://www.universal-robots.com/",
+      "focus": "协作机械臂、ROS 2 驱动与工业集成",
+      "sources": [
+        {
+          "type": "github",
+          "repo": "UniversalRobots/Universal_Robots_ROS2_Driver"
+        }
+      ]
+    },
+    {
+      "id": "chelsea-finn",
+      "name": "Chelsea Finn",
+      "kind": "researcher",
+      "topics": [
+        "robotics",
+        "grasping"
+      ],
+      "website": "https://ai.stanford.edu/~cbfinn/",
+      "focus": "机器人学习、泛化与操作",
+      "sources": [
+        {
+          "type": "x",
+          "handle": "chelseabfinn"
+        }
+      ]
+    },
+    {
+      "id": "sergey-levine",
+      "name": "Sergey Levine",
+      "kind": "researcher",
+      "topics": [
+        "robotics",
+        "grasping"
+      ],
+      "website": "https://people.eecs.berkeley.edu/~svlevine/",
+      "focus": "强化学习与机器人操作策略",
+      "sources": [
+        {
+          "type": "x",
+          "handle": "svlevine"
+        }
+      ]
+    },
+    {
+      "id": "ken-goldberg",
+      "name": "Ken Goldberg",
+      "kind": "researcher",
+      "topics": [
+        "grasping",
+        "industrial-ai"
+      ],
+      "website": "https://goldberg.berkeley.edu/",
+      "focus": "抓取、自动化与机器人部署",
+      "sources": [
+        {
+          "type": "x",
+          "handle": "Ken_Goldberg"
+        }
+      ]
+    },
+    {
+      "id": "fei-fei-li",
+      "name": "Fei-Fei Li",
+      "kind": "researcher",
+      "topics": [
+        "vision",
+        "robotics"
+      ],
+      "website": "https://profiles.stanford.edu/fei-fei-li",
+      "focus": "空间智能与计算机视觉",
+      "sources": [
+        {
+          "type": "x",
+          "handle": "drfeifei"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco_warp:releases",
+      "type": "github",
+      "title": "v4.2.0",
+      "url": "https://github.com/google-deepmind/mujoco_warp/releases/tag/v4.2.0",
+      "publishedAt": "2026-12-16T20:09:36Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco:releases",
+      "type": "github",
+      "title": "4.2.0",
+      "url": "https://github.com/google-deepmind/mujoco/releases/tag/4.2.0",
+      "publishedAt": "2026-12-16T19:45:53Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.47.0",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.47.0",
+      "publishedAt": "2026-12-16T16:14:12Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.46.1",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.46.1",
+      "publishedAt": "2026-12-11T16:36:49Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.46.0",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.46.0",
+      "publishedAt": "2026-12-11T08:17:41Z"
+    },
+    {
+      "entityId": "hugging-face",
+      "source": "github:huggingface/lerobot:releases",
+      "type": "github",
+      "title": "Release v0.7.1",
+      "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
+      "publishedAt": "2026-12-10T15:58:04Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.45.0",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.45.0",
+      "publishedAt": "2026-12-03T14:52:34Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco_warp:releases",
+      "type": "github",
+      "title": "v4.1.0",
+      "url": "https://github.com/google-deepmind/mujoco_warp/releases/tag/v4.1.0",
+      "publishedAt": "2026-12-01T16:29:52Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco:releases",
+      "type": "github",
+      "title": "4.1.0",
+      "url": "https://github.com/google-deepmind/mujoco/releases/tag/4.1.0",
+      "publishedAt": "2026-12-01T16:22:28Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.44.0",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.44.0",
+      "publishedAt": "2026-11-25T15:11:23Z"
+    },
+    {
+      "entityId": "universal-robots",
+      "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
+      "type": "github",
+      "title": "6.3.1",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/6.3.1",
+      "publishedAt": "2026-11-20T06:45:02Z"
+    },
+    {
+      "entityId": "universal-robots",
+      "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
+      "type": "github",
+      "title": "4.11.0",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/4.11.0",
+      "publishedAt": "2026-11-16T08:49:18Z"
+    },
+    {
+      "entityId": "universal-robots",
+      "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
+      "type": "github",
+      "title": "2.17.0",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/2.17.0",
+      "publishedAt": "2026-11-16T07:18:18Z"
+    },
+    {
+      "entityId": "universal-robots",
+      "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
+      "type": "github",
+      "title": "7.3.0",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/7.3.0",
+      "publishedAt": "2026-11-13T14:25:22Z"
+    },
+    {
+      "entityId": "universal-robots",
+      "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
+      "type": "github",
+      "title": "6.3.0",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/6.3.0",
+      "publishedAt": "2026-11-13T14:23:35Z"
+    },
+    {
+      "entityId": "universal-robots",
+      "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
+      "type": "github",
+      "title": "3.11.0",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/3.11.0",
+      "publishedAt": "2026-11-13T14:21:23Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.43.2",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.43.2",
+      "publishedAt": "2026-11-13T13:24:13Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.43.1",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.43.1",
+      "publishedAt": "2026-11-11T22:23:20Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco_warp:releases",
+      "type": "github",
+      "title": "v4.0.1",
+      "url": "https://github.com/google-deepmind/mujoco_warp/releases/tag/v4.0.1",
+      "publishedAt": "2026-11-11T16:18:05Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco:releases",
+      "type": "github",
+      "title": "4.0.1",
+      "url": "https://github.com/google-deepmind/mujoco/releases/tag/4.0.1",
+      "publishedAt": "2026-11-11T15:47:30Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.43.0",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.43.0",
+      "publishedAt": "2026-11-11T15:25:00Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco:releases",
+      "type": "github",
+      "title": "4.0.0",
+      "url": "https://github.com/google-deepmind/mujoco/releases/tag/4.0.0",
+      "publishedAt": "2026-11-06T15:39:53Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco_warp:releases",
+      "type": "github",
+      "title": "v4.0.0",
+      "url": "https://github.com/google-deepmind/mujoco_warp/releases/tag/v4.0.0",
+      "publishedAt": "2026-11-06T15:32:49Z"
+    },
+    {
+      "entityId": "hugging-face",
+      "source": "github:huggingface/lerobot:releases",
+      "type": "github",
+      "title": "Release v0.7.0",
+      "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.0",
+      "publishedAt": "2026-11-05T17:13:20Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.42.0",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.42.0",
+      "publishedAt": "2026-11-04T18:53:00Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.41.0",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.41.0",
+      "publishedAt": "2026-10-28T18:11:49Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco_warp:releases",
+      "type": "github",
+      "title": "v3.17.0",
+      "url": "https://github.com/google-deepmind/mujoco_warp/releases/tag/v3.17.0",
+      "publishedAt": "2026-10-22T23:38:55Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco:releases",
+      "type": "github",
+      "title": "3.17.0",
+      "url": "https://github.com/google-deepmind/mujoco/releases/tag/3.17.0",
+      "publishedAt": "2026-10-22T21:45:20Z"
+    },
+    {
+      "entityId": "universal-robots",
+      "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
+      "type": "github",
+      "title": "2.16.0",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/2.16.0",
+      "publishedAt": "2026-10-22T08:04:21Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.40.0",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.40.0",
+      "publishedAt": "2026-10-21T10:25:49Z"
+    },
+    {
+      "entityId": "universal-robots",
+      "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
+      "type": "github",
+      "title": "3.10.0",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/3.10.0",
+      "publishedAt": "2026-10-21T07:54:22Z"
+    },
+    {
+      "entityId": "universal-robots",
+      "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
+      "type": "github",
+      "title": "4.10.0",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/4.10.0",
+      "publishedAt": "2026-10-21T07:53:54Z"
+    },
+    {
+      "entityId": "universal-robots",
+      "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
+      "type": "github",
+      "title": "7.2.0",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/7.2.0",
+      "publishedAt": "2026-10-20T14:06:13Z"
+    },
+    {
+      "entityId": "universal-robots",
+      "source": "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases",
+      "type": "github",
+      "title": "6.2.0",
+      "url": "https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver/releases/tag/6.2.0",
+      "publishedAt": "2026-10-20T14:04:40Z"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "github:isaac-sim/IsaacLab:releases",
+      "type": "github",
+      "title": "v3.0.0",
+      "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0",
+      "publishedAt": "2026-10-20T02:05:51Z"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "github:isaac-sim/IsaacLab:releases",
+      "type": "github",
+      "title": "Interactive browser demos",
+      "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/interactive-demos",
+      "publishedAt": "2026-10-15T16:47:05Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco_warp:releases",
+      "type": "github",
+      "title": "v3.16.0",
+      "url": "https://github.com/google-deepmind/mujoco_warp/releases/tag/v3.16.0",
+      "publishedAt": "2026-10-14T10:29:56Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco:releases",
+      "type": "github",
+      "title": "3.16.0",
+      "url": "https://github.com/google-deepmind/mujoco/releases/tag/3.16.0",
+      "publishedAt": "2026-10-14T09:29:02Z"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "github:isaac-sim/IsaacSim:releases",
+      "type": "github",
+      "title": "v6.2.0",
+      "url": "https://github.com/isaac-sim/IsaacSim/releases/tag/v6.2.0",
+      "publishedAt": "2026-10-14T03:05:54Z"
+    },
+    {
+      "entityId": "rerun",
+      "source": "github:rerun-io/rerun:releases",
+      "type": "github",
+      "title": "0.39.0",
+      "url": "https://github.com/rerun-io/rerun/releases/tag/0.39.0",
+      "publishedAt": "2026-10-12T14:27:39Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco_warp:releases",
+      "type": "github",
+      "title": "v3.15.0",
+      "url": "https://github.com/google-deepmind/mujoco_warp/releases/tag/v3.15.0",
+      "publishedAt": "2026-10-05T17:03:39Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco:releases",
+      "type": "github",
+      "title": "3.15.0",
+      "url": "https://github.com/google-deepmind/mujoco/releases/tag/3.15.0",
+      "publishedAt": "2026-10-05T14:58:18Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco_warp:releases",
+      "type": "github",
+      "title": "v3.14.0",
+      "url": "https://github.com/google-deepmind/mujoco_warp/releases/tag/v3.14.0",
+      "publishedAt": "2026-09-22T17:29:15Z"
+    },
+    {
+      "entityId": "deepmind",
+      "source": "github:google-deepmind/mujoco:releases",
+      "type": "github",
+      "title": "3.14.0",
+      "url": "https://github.com/google-deepmind/mujoco/releases/tag/3.14.0",
+      "publishedAt": "2026-09-22T16:52:58Z"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "github:isaac-sim/IsaacSim:releases",
+      "type": "github",
+      "title": "v7.0.0a1",
+      "url": "https://github.com/isaac-sim/IsaacSim/releases/tag/v7.0.0a1",
+      "publishedAt": "2026-09-18T16:18:32Z"
+    }
+  ]
+}
