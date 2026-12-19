@@ -32,7 +32,7 @@ function readSettings(env) {
   const relayKey = decodeKey(env.WORKSPACE_RELAY_KEY);
   if (!origin || new URL(origin).origin !== origin || !origin.startsWith("https://") ||
       !clientId?.endsWith(".apps.googleusercontent.com") || !clientSecret ||
-      !/^\d{1,255}$/.test(owner ?? "") || !key || relayKey?.equals(key)) {
+      !/^\d{1,255}$/.test(owner ?? "") || !key || !relayKey || relayKey.equals(key)) {
     throw new Error("Google sign-in is not configured");
   }
   return { origin, clientId, clientSecret, owner, key, relayKey, callback: origin + callbackPath };
@@ -153,8 +153,6 @@ async function tracker(request, settings, upstreamFetch) {
   }
   const session = await readCookie(request, settings, sessionCookie);
   if (session?.sub !== settings.owner) return trackerError("请重新登录。", 401);
-  if (!settings.relayKey) return trackerError("工作区数据连接尚未启用。", 503);
-
   let body;
   if (request.method === "POST") {
     if (request.headers.get("content-type")?.split(";", 1)[0] !== "application/json") {

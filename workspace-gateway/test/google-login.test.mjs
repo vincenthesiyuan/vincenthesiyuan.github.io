@@ -97,6 +97,12 @@ test("rejects another account, a wrong nonce or audience, and stale ID tokens", 
 
 test("fails closed without credentials and rejects cross-origin sign-in and logout", async () => {
   assert.equal((await createHandler({ env: {} })(request("/auth/session"))).status, 503);
+  for (const relayKey of [undefined, "invalid", env.WORKSPACE_SESSION_KEY]) {
+    const incomplete = createHandler({ env: { ...env, WORKSPACE_RELAY_KEY: relayKey } });
+    const start = await incomplete(request("/auth/google", { method: "POST", headers: { Origin: origin } }));
+    assert.equal(start.status, 503);
+    assert.equal(start.headers.getSetCookie().length, 0);
+  }
   const handler = createHandler({ env });
   assert.equal((await handler(request("/auth/google", { method: "POST" }))).status, 403);
   assert.equal((await handler(request("/auth/logout", {
