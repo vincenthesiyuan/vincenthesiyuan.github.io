@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-17T10:44:42+00:00",
+  "checkedAt": "2026-12-19T06:52:31+00:00",
   "sources": {
     "github:isaac-sim/IsaacLab:releases": "ok",
     "github:isaac-sim/IsaacSim:releases": "ok",
@@ -24,19 +24,19 @@
     "x:ieeespectrum": "unconfigured"
   },
   "lastSuccess": {
-    "github:isaac-sim/IsaacLab:releases": "2026-12-17T10:44:42+00:00",
-    "github:isaac-sim/IsaacSim:releases": "2026-12-17T10:44:42+00:00",
-    "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss": "2026-12-17T10:44:42+00:00",
-    "github:google-deepmind/mujoco:releases": "2026-12-17T10:44:42+00:00",
-    "github:google-deepmind/mujoco_warp:releases": "2026-12-17T10:44:42+00:00",
-    "github:huggingface/lerobot:releases": "2026-12-17T10:44:42+00:00",
-    "github:rerun-io/rerun:releases": "2026-12-17T10:44:42+00:00",
-    "github:Physical-Intelligence/openpi:commits": "2026-12-17T10:44:42+00:00",
-    "github:industrial-edge/industrial-ai-vision-blueprint:commits": "2026-12-17T10:44:42+00:00",
-    "github:isl-org/Open3D:releases": "2026-12-17T10:44:42+00:00",
-    "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases": "2026-12-17T10:44:42+00:00",
-    "rss:https://bair.berkeley.edu/blog/feed.xml": "2026-12-17T10:44:42+00:00",
-    "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss": "2026-12-17T10:44:42+00:00"
+    "github:isaac-sim/IsaacLab:releases": "2026-12-19T06:52:31+00:00",
+    "github:isaac-sim/IsaacSim:releases": "2026-12-19T06:52:31+00:00",
+    "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss": "2026-12-19T06:52:31+00:00",
+    "github:google-deepmind/mujoco:releases": "2026-12-19T06:52:31+00:00",
+    "github:google-deepmind/mujoco_warp:releases": "2026-12-19T06:52:31+00:00",
+    "github:huggingface/lerobot:releases": "2026-12-19T06:52:31+00:00",
+    "github:rerun-io/rerun:releases": "2026-12-19T06:52:31+00:00",
+    "github:Physical-Intelligence/openpi:commits": "2026-12-19T06:52:31+00:00",
+    "github:industrial-edge/industrial-ai-vision-blueprint:commits": "2026-12-19T06:52:31+00:00",
+    "github:isl-org/Open3D:releases": "2026-12-19T06:52:31+00:00",
+    "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases": "2026-12-19T06:52:31+00:00",
+    "rss:https://bair.berkeley.edu/blog/feed.xml": "2026-12-19T06:52:31+00:00",
+    "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss": "2026-12-19T06:52:31+00:00"
   },
   "entities": [
     {
@@ -307,6 +307,22 @@
     }
   ],
   "items": [
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "Your Physical AI Guide to NVIDIA at CES 2027",
+      "url": "https://forums.developer.nvidia.com/t/your-physical-ai-guide-to-nvidia-at-ces-2027/392821",
+      "publishedAt": "2026-12-19T00:31:41+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "github:isaac-sim/IsaacSim:releases",
+      "type": "github",
+      "title": "v6.3.0",
+      "url": "https://github.com/isaac-sim/IsaacSim/releases/tag/v6.3.0",
+      "publishedAt": "2026-12-18T05:40:47Z"
+    },
     {
       "entityId": "deepmind",
       "source": "github:google-deepmind/mujoco_warp:releases",
@@ -1074,22 +1090,6 @@
       "title": "Barbara Mazzolai Wants to Build a New Field of Robotics",
       "url": "https://spectrum.ieee.org/sustainability-robotics-barbara-mazzolai",
       "publishedAt": "2026-09-22T14:00:04+00:00"
-    },
-    {
-      "entityId": "nvidia",
-      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
-      "type": "rss",
-      "title": "Community Guide to ROSCon 2026 - Toronto",
-      "url": "https://forums.developer.nvidia.com/t/community-guide-to-roscon-2026-toronto/383670",
-      "publishedAt": "2026-09-18T22:17:16+00:00"
-    },
-    {
-      "entityId": "nvidia",
-      "source": "github:isaac-sim/IsaacSim:releases",
-      "type": "github",
-      "title": "v7.0.0a1",
-      "url": "https://github.com/isaac-sim/IsaacSim/releases/tag/v7.0.0a1",
-      "publishedAt": "2026-09-18T16:18:32Z"
     }
   ]
 }
