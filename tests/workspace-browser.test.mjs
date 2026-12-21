@@ -200,10 +200,37 @@ test("annual and strategic edits persist across two independent authenticated br
     await a.locator("#dev-form button[type=submit]").click();
     await a.getByText("云端版本已变化", {exact: true}).waitFor();
     assert.equal(await field(a, "notes").inputValue(), "Desktop draft after conflict");
-    await click(a, "review-latest"); await a.locator(".dev-conflict pre").filter({hasText: "Mobile cloud update"}).waitFor();
+    legacyOnly = true;
+    await click(a, "review-latest");
+    await a.getByText("年度计划与战略图暂不可用", {exact: true}).waitFor();
+    legacyOnly = false;
+    let discardPrompt = false;
+    const dismissUnexpectedDialog = dialog => { discardPrompt = true; return dialog.dismiss(); };
+    a.on("dialog", dismissUnexpectedDialog);
+    try {
+      await click(a, "refresh");
+      assert.equal(discardPrompt, false, "Retrying a failed conflict read must not ask to discard the draft");
+      await a.locator(".dev-conflict pre").filter({hasText: "Mobile cloud update"}).waitFor();
+    } finally { a.off("dialog", dismissUnexpectedDialog); }
+    assert.equal(await field(a, "notes").inputValue(), "Desktop draft after conflict");
     a.once("dialog", dialog => dialog.accept()); await click(a, "rebase"); await save(a);
     await b.reload(); await ready(b); await click(b, "edit-action", first.id);
     assert.equal(await field(b, "notes").inputValue(), "Desktop draft after conflict"); await click(b, "cancel");
+
+    await click(a, "edit-action", first.id);
+    await field(a, "notes").fill("Desktop notes after concurrent reorder");
+    await click(b, "action-up", first.id);
+    await b.locator("#dev-editor").waitFor({state: "detached"});
+    await b.getByRole("status").filter({hasText: "已保存并读取云端"}).waitFor();
+    assert.deepEqual((await tracker()).workspace.plans[0].actions.map(action => action.id), [first.id, second.id]);
+    await a.locator("#dev-form button[type=submit]").click();
+    await a.getByText("云端版本已变化", {exact: true}).waitFor();
+    await click(a, "review-latest");
+    await a.locator(".dev-conflict pre").waitFor();
+    a.once("dialog", dialog => dialog.accept()); await click(a, "rebase"); await save(a);
+    const reordered = (await tracker()).workspace.plans[0].actions;
+    assert.deepEqual(reordered.map(action => action.id), [first.id, second.id]);
+    assert.equal(reordered[0].notes, "Desktop notes after concurrent reorder");
 
     await a.locator('[data-action="nav"][data-value="daily"]').click();
     await a.locator('[name="title"]').fill("Synthetic evidence journal");

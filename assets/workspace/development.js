@@ -47,7 +47,7 @@ export function createDevelopment({request, refresh, dateLocal, openJournal, ope
       const ordered = [...workspace.plans].sort((a, b) => b.year - a.year);
       state.planId = (ordered.find(item => item.year === year && !item.archived) || ordered.find(item => !item.archived) || ordered[0]).id;
     }
-    if (!workspace?.plans.length) state.planId = "";
+    if (workspace && !workspace.plans.length) state.planId = "";
     render();
   }
 
@@ -98,14 +98,17 @@ export function createDevelopment({request, refresh, dateLocal, openJournal, ope
     begin({kind: "plan", record: existing ? planInput(existing) : newPlan(year), baseRevision: existing?.revision || 0}, !existing);
   }
 
-  function actionDraft(existing, position = plan().actions.length) {
-    return {kind: "action", planId: plan().id, record: existing ? actionInput(existing) : newAction(),
-      baseRevision: existing?.revision || 0, planRevision: plan().revision, position};
+  function actionDraft(existing, position) {
+    const currentPlan = plan();
+    const currentPosition = existing ? currentPlan.actions.indexOf(existing) : currentPlan.actions.length;
+    const move = position === undefined ? null : {targetId: currentPlan.actions[position].id, after: position > currentPosition};
+    return {kind: "action", planId: currentPlan.id, record: existing ? actionInput(existing) : newAction(),
+      baseRevision: existing?.revision || 0, planRevision: currentPlan.revision, position: position ?? currentPosition, move};
   }
 
   function editAction(id) {
     const existing = action(id);
-    const draft = actionDraft(existing, existing ? plan().actions.indexOf(existing) : plan().actions.length);
+    const draft = actionDraft(existing);
     if (begin(draft, !existing)) { state.tab = "annual"; render(); focusEditor(); }
   }
 
@@ -198,7 +201,7 @@ export function createDevelopment({request, refresh, dateLocal, openJournal, ope
   function quickAction(id, modify, position) {
     const existing = action(id);
     if (!existing) return;
-    const draft = actionDraft(existing, position ?? plan().actions.indexOf(existing));
+    const draft = actionDraft(existing, position);
     modify(draft.record);
     if (begin(draft, true, false)) void saveDraft();
   }
@@ -273,7 +276,12 @@ export function createDevelopment({request, refresh, dateLocal, openJournal, ope
     if (draft.kind === "action") {
       const parent = state.workspace.plans.find(item => item.id === draft.planId);
       draft.planRevision = parent.revision;
-      draft.position = Math.min(draft.position, parent.actions.length - (remote ? 1 : 0));
+      draft.position = remote ? parent.actions.indexOf(remote) : parent.actions.length;
+      if (draft.move) {
+        const remaining = parent.actions.filter(item => item.id !== draft.record.id);
+        const targetPosition = remaining.findIndex(item => item.id === draft.move.targetId);
+        if (targetPosition !== -1) draft.position = targetPosition + Number(draft.move.after);
+      }
     }
     state.conflict = null;
     state.error = "";
@@ -393,7 +401,10 @@ export function createDevelopment({request, refresh, dateLocal, openJournal, ope
     switch (command) {
       case "annual": case "strategy": setTab(command); break;
       case "roadmap": openRoadmap(); break;
-      case "refresh": void refreshData(); break;
+      case "refresh":
+        if (!state.workspace && state.conflict) void reviewLatest();
+        else void refreshData();
+        break;
       case "add-plan": editPlan(null); break;
       case "edit-plan": editPlan(plan()); break;
       case "add-action": editAction(""); break;
