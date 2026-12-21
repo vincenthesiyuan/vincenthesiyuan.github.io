@@ -95,3 +95,11 @@ Complete these checks before releasing the backend.
 6. Deploy the U2 editor only after the backend reports workspace capability. Import the real annual seed from the signed-in workspace after reviewing the preview.
 
 No production migration or owner seed import has been performed during local U1 implementation.
+
+## U2 editor integration
+
+The `#development` view renders the annual plan and strategic hierarchy from the optional authenticated workspace response. It reads the workspace again after a mutation and reports a save only after the returned revision is available. A conflict preserves the in-memory draft, offers a view of the latest cloud record, and requires an explicit revision reconciliation before retrying.
+
+The editor uses `strategyNodeIds` for action-to-node associations and `workspace.saveLinks` for evidence. Journals open in their existing editor. Asset, blog, and insight records can be selected and viewed when available. Their authoring modules are scheduled for U4 and U5. Restoring an archived action sets its status to `planned`, which the owner can edit.
+
+The production U2 acceptance checks require the deployed U1 backend and working owner authentication. Local browser tests use the built private U1 tracker and an isolated synthetic D1 database, including two independent browser sessions.

@@ -37,3 +37,7 @@ No package manager or build step required. The UI uses standards-based ES module
 The private backend and relay are independently deployed server applications; this public repository intentionally does not contain their private configuration or credentials.
 
 See the [personal workspace v2 API contract and release checks](docs/PERSONAL_WORKSPACE_V2_API.md) for the U0 audit and U1 backend integration. Review a private seed in the authenticated workspace before importing it. Deploy the backend migration before enabling the new editor.
+
+The annual plan and strategy editor uses `#development`. It becomes available after the signed-in tracker returns the versioned workspace response. The year selector, action and strategy forms, and private seed preview use the authenticated API. Drafts stay in memory until saved or discarded.
+
+Run `node --test tests/workspace-model.test.mjs tests/workspace-editor.test.mjs` for model and editor rendering checks. Run `npm test` from `workspace-gateway` to verify the hosted build and authentication gateway. The optional `tests/workspace-browser.test.mjs` test uses an isolated local D1 database and two browser sessions. It requires a built U1 backend, a local `playwright-core` installation, a Chromium executable, and a short writable D1 test directory. Set `WORKSPACE_TEST_BACKEND`, `WORKSPACE_TEST_PLAYWRIGHT`, `WORKSPACE_TEST_BROWSER`, and `WORKSPACE_TEST_D1_DIR` to those locations, run `node workspace-gateway/build.mjs`, and then run `node --test tests/workspace-browser.test.mjs`.
