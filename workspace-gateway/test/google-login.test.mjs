@@ -137,3 +137,28 @@ test("proxies data only for the owner with a short-lived, purpose-bound server a
   assert.deepEqual(await result.json(), { logs: [] });
   assert.equal(calls, 1);
 });
+
+test("forwards workspace requests and conflict responses without bypassing tracker guards", async () => {
+  const body = { action: "workspace.savePlan", expectedRevision: 1, plan: { id: "example" } };
+  let calls = 0;
+  const { handler, finish } = await login({ upstreamFetch: async (_, options) => {
+    calls++;
+    assert.equal(options.method, "POST");
+    assert.deepEqual(JSON.parse(new TextDecoder().decode(options.body)), body);
+    return Response.json({ error: "Version conflict", currentRevision: 2 }, { status: 409 });
+  } });
+  const session = cookiePair(await finish(), "__Host-viho-session");
+  const post = (headers, payload = JSON.stringify(body)) => handler(request("/api/tracker", {
+    method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: payload,
+  }));
+  assert.equal((await post({ Origin: origin })).status, 401);
+  assert.equal((await post({ Cookie: session })).status, 403);
+  assert.equal((await post({ Origin: origin, Cookie: session, "Content-Type": "text/plain" })).status, 415);
+  assert.equal((await post({ Origin: origin, Cookie: session }, "中".repeat(60001))).status, 413);
+  assert.equal(calls, 0);
+  const response = await post({ Origin: origin, Cookie: session });
+  assert.equal(response.status, 409);
+  assert.equal(response.headers.get("Cache-Control"), "no-store");
+  assert.deepEqual(await response.json(), { error: "Version conflict", currentRevision: 2 });
+  assert.equal(calls, 1);
+});

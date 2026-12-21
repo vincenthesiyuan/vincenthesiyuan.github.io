@@ -159,6 +159,8 @@ Keep private backend migrations/tests in its own source workspace. README should
 
 Priority is U0–U3 then U4–U6. U0 is the dependency: public repo alone cannot implement dependable cloud persistence. Do not claim completion if private API has not been upgraded. Roll out additive migration and backend first, frontend after feature availability, then owner import. Do not switch hosting or auth during this change. Keep migration reversible or backup/export and rollback compatibility verified. No auto-merge or deploy in planning PR.
 
+See the [U0 audit and U1 API contract](PERSONAL_WORKSPACE_V2_API.md) for the implementation status and release checks.
+
 ## 9. Definition of Done (editable content)
 
 - Owner sees all imported annual actions and strategic hierarchy in existing signed-in workspace.

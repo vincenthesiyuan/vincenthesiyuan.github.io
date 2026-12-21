@@ -35,3 +35,5 @@ No package manager or build step required. The UI uses standards-based ES module
 `node --check assets/app.js` verifies the JS parses.
 
 The private backend and relay are independently deployed server applications; this public repository intentionally does not contain their private configuration or credentials.
+
+See the [personal workspace v2 API contract and release checks](docs/PERSONAL_WORKSPACE_V2_API.md) for the U0 audit and U1 backend integration. Review a private seed in the authenticated workspace before importing it. Deploy the backend migration before enabling the new editor.
