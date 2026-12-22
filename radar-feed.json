@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-19T06:52:31+00:00",
+  "checkedAt": "2026-12-22T00:17:16+00:00",
   "sources": {
     "github:isaac-sim/IsaacLab:releases": "ok",
     "github:isaac-sim/IsaacSim:releases": "ok",
@@ -24,19 +24,19 @@
     "x:ieeespectrum": "unconfigured"
   },
   "lastSuccess": {
-    "github:isaac-sim/IsaacLab:releases": "2026-12-19T06:52:31+00:00",
-    "github:isaac-sim/IsaacSim:releases": "2026-12-19T06:52:31+00:00",
-    "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss": "2026-12-19T06:52:31+00:00",
-    "github:google-deepmind/mujoco:releases": "2026-12-19T06:52:31+00:00",
-    "github:google-deepmind/mujoco_warp:releases": "2026-12-19T06:52:31+00:00",
-    "github:huggingface/lerobot:releases": "2026-12-19T06:52:31+00:00",
-    "github:rerun-io/rerun:releases": "2026-12-19T06:52:31+00:00",
-    "github:Physical-Intelligence/openpi:commits": "2026-12-19T06:52:31+00:00",
-    "github:industrial-edge/industrial-ai-vision-blueprint:commits": "2026-12-19T06:52:31+00:00",
-    "github:isl-org/Open3D:releases": "2026-12-19T06:52:31+00:00",
-    "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases": "2026-12-19T06:52:31+00:00",
-    "rss:https://bair.berkeley.edu/blog/feed.xml": "2026-12-19T06:52:31+00:00",
-    "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss": "2026-12-19T06:52:31+00:00"
+    "github:isaac-sim/IsaacLab:releases": "2026-12-22T00:17:16+00:00",
+    "github:isaac-sim/IsaacSim:releases": "2026-12-22T00:17:16+00:00",
+    "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss": "2026-12-22T00:17:16+00:00",
+    "github:google-deepmind/mujoco:releases": "2026-12-22T00:17:16+00:00",
+    "github:google-deepmind/mujoco_warp:releases": "2026-12-22T00:17:16+00:00",
+    "github:huggingface/lerobot:releases": "2026-12-22T00:17:16+00:00",
+    "github:rerun-io/rerun:releases": "2026-12-22T00:17:16+00:00",
+    "github:Physical-Intelligence/openpi:commits": "2026-12-22T00:17:16+00:00",
+    "github:industrial-edge/industrial-ai-vision-blueprint:commits": "2026-12-22T00:17:16+00:00",
+    "github:isl-org/Open3D:releases": "2026-12-22T00:17:16+00:00",
+    "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases": "2026-12-22T00:17:16+00:00",
+    "rss:https://bair.berkeley.edu/blog/feed.xml": "2026-12-22T00:17:16+00:00",
+    "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss": "2026-12-22T00:17:16+00:00"
   },
   "entities": [
     {
@@ -308,12 +308,52 @@
   ],
   "items": [
     {
+      "entityId": "bair",
+      "source": "rss:https://bair.berkeley.edu/blog/feed.xml",
+      "type": "rss",
+      "title": "Hardening Neural Networks for Space",
+      "url": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
+      "publishedAt": "2026-12-21T21:30:00+00:00"
+    },
+    {
+      "entityId": "bair",
+      "source": "rss:https://bair.berkeley.edu/blog/feed.xml",
+      "type": "rss",
+      "title": "Learning Continually from Inference Compute",
+      "url": "https://bair.berkeley.edu/blog/2026/12/21/population-serving/",
+      "publishedAt": "2026-12-21T20:54:00+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
+      "type": "rss",
+      "title": "[News] A Community Guide to NVIDIA at CES 2027",
+      "url": "https://forums.developer.nvidia.com/t/news-a-community-guide-to-nvidia-at-ces-2027/392980",
+      "publishedAt": "2026-12-20T22:10:49+00:00"
+    },
+    {
+      "entityId": "nvidia",
+      "source": "github:isaac-sim/IsaacLab:releases",
+      "type": "github",
+      "title": "v3.1.0",
+      "url": "https://github.com/isaac-sim/IsaacLab/releases/tag/v3.1.0",
+      "publishedAt": "2026-12-19T17:10:15Z"
+    },
+    {
       "entityId": "nvidia",
       "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
       "type": "rss",
       "title": "Your Physical AI Guide to NVIDIA at CES 2027",
       "url": "https://forums.developer.nvidia.com/t/your-physical-ai-guide-to-nvidia-at-ces-2027/392821",
       "publishedAt": "2026-12-19T00:31:41+00:00"
+    },
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Video Friday: All Terrain Quadruped Rocks Arms",
+      "url": "https://spectrum.ieee.org/video-friday-quadruped-robot-arms",
+      "publishedAt": "2026-12-18T17:30:01+00:00"
     },
     {
       "entityId": "nvidia",
@@ -1050,46 +1090,6 @@
       "title": "Mexican EPICS in IEEE Team Builds Portable Educational Platform",
       "url": "https://spectrum.ieee.org/epics-in-ieee-portable-educational",
       "publishedAt": "2026-09-24T18:00:04+00:00"
-    },
-    {
-      "entityId": "nvidia",
-      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
-      "type": "rss",
-      "title": "NVIDIA Video to Data (V2D) Challenge: Turn Videos into Robot Skills",
-      "url": "https://forums.developer.nvidia.com/t/nvidia-video-to-data-v2d-challenge-turn-videos-into-robot-skills/384031",
-      "publishedAt": "2026-09-22T23:41:21+00:00"
-    },
-    {
-      "entityId": "nvidia",
-      "source": "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss",
-      "type": "rss",
-      "title": "NVIDIA Isaac ROS 5.0 is Officially Here",
-      "url": "https://forums.developer.nvidia.com/t/nvidia-isaac-ros-5-0-is-officially-here/384027",
-      "publishedAt": "2026-09-22T22:13:40+00:00"
-    },
-    {
-      "entityId": "deepmind",
-      "source": "github:google-deepmind/mujoco_warp:releases",
-      "type": "github",
-      "title": "v3.14.0",
-      "url": "https://github.com/google-deepmind/mujoco_warp/releases/tag/v3.14.0",
-      "publishedAt": "2026-09-22T17:29:15Z"
-    },
-    {
-      "entityId": "deepmind",
-      "source": "github:google-deepmind/mujoco:releases",
-      "type": "github",
-      "title": "3.14.0",
-      "url": "https://github.com/google-deepmind/mujoco/releases/tag/3.14.0",
-      "publishedAt": "2026-09-22T16:52:58Z"
-    },
-    {
-      "entityId": "ieee-spectrum-robotics",
-      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
-      "type": "rss",
-      "title": "Barbara Mazzolai Wants to Build a New Field of Robotics",
-      "url": "https://spectrum.ieee.org/sustainability-robotics-barbara-mazzolai",
-      "publishedAt": "2026-09-22T14:00:04+00:00"
     }
   ]
 }
