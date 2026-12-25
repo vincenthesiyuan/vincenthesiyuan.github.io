@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-24T00:17:16+00:00",
+  "checkedAt": "2026-12-25T00:17:15+00:00",
   "sources": {
     "github:isaac-sim/IsaacLab:releases": "ok",
     "github:isaac-sim/IsaacSim:releases": "ok",
@@ -24,19 +24,19 @@
     "x:ieeespectrum": "unconfigured"
   },
   "lastSuccess": {
-    "github:isaac-sim/IsaacLab:releases": "2026-12-24T00:17:16+00:00",
-    "github:isaac-sim/IsaacSim:releases": "2026-12-24T00:17:16+00:00",
-    "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss": "2026-12-24T00:17:16+00:00",
-    "github:google-deepmind/mujoco:releases": "2026-12-24T00:17:16+00:00",
-    "github:google-deepmind/mujoco_warp:releases": "2026-12-24T00:17:16+00:00",
-    "github:huggingface/lerobot:releases": "2026-12-24T00:17:16+00:00",
-    "github:rerun-io/rerun:releases": "2026-12-24T00:17:16+00:00",
-    "github:Physical-Intelligence/openpi:commits": "2026-12-24T00:17:16+00:00",
-    "github:industrial-edge/industrial-ai-vision-blueprint:commits": "2026-12-24T00:17:16+00:00",
-    "github:isl-org/Open3D:releases": "2026-12-24T00:17:16+00:00",
-    "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases": "2026-12-24T00:17:16+00:00",
-    "rss:https://bair.berkeley.edu/blog/feed.xml": "2026-12-24T00:17:16+00:00",
-    "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss": "2026-12-24T00:17:16+00:00"
+    "github:isaac-sim/IsaacLab:releases": "2026-12-25T00:17:15+00:00",
+    "github:isaac-sim/IsaacSim:releases": "2026-12-25T00:17:15+00:00",
+    "rss:https://forums.developer.nvidia.com/c/robotics-edge-computing/announcements/56.rss": "2026-12-25T00:17:15+00:00",
+    "github:google-deepmind/mujoco:releases": "2026-12-25T00:17:15+00:00",
+    "github:google-deepmind/mujoco_warp:releases": "2026-12-25T00:17:15+00:00",
+    "github:huggingface/lerobot:releases": "2026-12-25T00:17:15+00:00",
+    "github:rerun-io/rerun:releases": "2026-12-25T00:17:15+00:00",
+    "github:Physical-Intelligence/openpi:commits": "2026-12-25T00:17:15+00:00",
+    "github:industrial-edge/industrial-ai-vision-blueprint:commits": "2026-12-25T00:17:15+00:00",
+    "github:isl-org/Open3D:releases": "2026-12-25T00:17:15+00:00",
+    "github:UniversalRobots/Universal_Robots_ROS2_Driver:releases": "2026-12-25T00:17:15+00:00",
+    "rss:https://bair.berkeley.edu/blog/feed.xml": "2026-12-25T00:17:15+00:00",
+    "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss": "2026-12-25T00:17:15+00:00"
   },
   "entities": [
     {
@@ -307,6 +307,14 @@
     }
   ],
   "items": [
+    {
+      "entityId": "ieee-spectrum-robotics",
+      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
+      "type": "rss",
+      "title": "Humanoid Robots Take a Step Back From Legs",
+      "url": "https://spectrum.ieee.org/wheeled-humanoid-robot",
+      "publishedAt": "2026-12-24T14:00:03+00:00"
+    },
     {
       "entityId": "ieee-spectrum-robotics",
       "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
@@ -1090,14 +1098,6 @@
       "title": "A Day in the Life of a Roboticist: Charlie Kemp",
       "url": "https://robotsguide.com/learn/a-day-in-the-life-of-a-roboticist-charlie-kemp",
       "publishedAt": "2026-09-28T21:48:56+00:00"
-    },
-    {
-      "entityId": "ieee-spectrum-robotics",
-      "source": "rss:https://spectrum.ieee.org/feeds/topic/robotics.rss",
-      "type": "rss",
-      "title": "Video Friday: Life’s Better With a Little Robot Goose",
-      "url": "https://spectrum.ieee.org/video-friday-goose-household-robots",
-      "publishedAt": "2026-09-25T16:00:04+00:00"
     }
   ]
 }
